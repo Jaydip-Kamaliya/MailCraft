@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailCraft</title>
+  <link rel="stylesheet" href="../src/styles/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar will go here -->
+    <div class="sidebar"></div>
+
+    <!-- Main content area -->
+    <div class="main-content" id="main-content"></div>
+  </div>
+
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>
+export default function HomePage() {
+  const content = document.getElementById('main-content');
+
+  content.innerHTML = `
+    <h2>Welcome to MailCraft</h2>
+    <p>Start sending emails with a professional interface.</p>
+  `;
+}

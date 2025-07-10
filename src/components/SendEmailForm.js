@@ -165,19 +165,61 @@ export default function SendEmailForm() {
     alert('Template functionality will be implemented soon!');
   });
 
-  // Form submission
-  container.querySelector('#email-form').addEventListener('submit', (e) => {
+  // Form submission - REAL EMAIL API call
+  container.querySelector('#email-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+
     const sender = container.querySelector('#sender-email').value;
+    const password = container.querySelector('#app-password').value;
     const to = container.querySelector('#to').value;
-    
-    if (!sender || !to) {
-      alert('Please fill in required fields');
+    const cc = container.querySelector('#cc').value;
+    const bcc = container.querySelector('#bcc').value;
+    const subject = container.querySelector('#subject').value;
+    const body = container.querySelector('#body').value;
+
+    // Collect file names (no actual file content, you can update this later)
+    const attachments = [];
+    document.querySelectorAll('.attachment-item span').forEach(file => {
+      attachments.push(file.textContent);
+    });
+
+    if (!sender || !password || !to) {
+      alert('Please fill all required fields.');
       return;
     }
-    
-    alert('Email would be sent in a real application');
-    // In real app: sendEmail(sender, to, subject, body, attachments);
+
+    try {
+      const response = await fetch('http://localhost:5000/api/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          sender,
+          password,
+          to,
+          cc,
+          bcc,
+          subject,
+          body,
+          attachments
+        })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.status === 'sent') {
+        alert('Email sent successfully!');
+      } else if (result.status === 'scheduled') {
+        alert('Email scheduled successfully!');
+      } else {
+        alert('Error: ' + result.message);
+      }
+
+    } catch (err) {
+      console.error('Failed to send email:', err);
+      alert('An unexpected error occurred. Check your server.');
+    }
   });
 
   return container;

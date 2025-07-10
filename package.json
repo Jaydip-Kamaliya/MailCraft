@@ -4,14 +4,16 @@
   "description": "MailCraft - Your modern desktop email sende",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "concurrently \"npm run backend\" \"npm run electron\"",
+    "backend": "python backend/server.py",
+    "electron": "electron ."
   },
   "keywords": [],
   "author": "Jaydip Kamaliya",
   "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
-    "electron": "^24.3.0"
+    "electron": "^24.8.8"
   },
   "dependencies": {
     "boolean": "^3.2.0",
@@ -19,6 +21,7 @@
     "cacheable-lookup": "^5.0.4",
     "cacheable-request": "^7.0.4",
     "clone-response": "^1.0.3",
+    "concurrently": "^9.2.0",
     "debug": "^4.4.1",
     "decompress-response": "^6.0.0",
     "defer-to-connect": "^2.0.1",

@@ -144,7 +144,8 @@ export default function SendEmailForm() {
             </button>
           `;
           attachmentsList.appendChild(attachmentItem);
-          
+          console.log(file);  // ✅ Optional: show info for debug
+  
           // Add remove functionality
           attachmentItem.querySelector('.remove-attachment').addEventListener('click', () => {
             attachmentItem.remove();

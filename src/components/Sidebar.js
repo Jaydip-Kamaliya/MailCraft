@@ -4,10 +4,10 @@ export default function Sidebar(callback) {
   sidebar.innerHTML = `
     <div class="sidebar-header">
       <div class="logo-container">
-        <svg class="logo-icon" viewBox="0 0 24 24" fill="white">
+        <svg class="logo-icon" viewBox="0 0 24 24">
           <path d="M22 4H2v16h20V4zm-2 4l-8 5-8-5V6l8 5 8-5v2z"/>
         </svg>
-        <h1 class="logo">MailCraft</h1>
+        <h4 class="logo">MailCraft</h4>
       </div>
       <div class="divider"></div>
     </div>

@@ -1,6 +1,9 @@
 import Sidebar from '../src/components/Sidebar.js';
 import HomePage from '../src/pages/HomePage.js';
 import SendEmailPage from '../src/pages/SendEmailPage.js';
+import DraftsPage from '../src/pages/DraftsPage.js';
+import TemplatesPage from '../src/pages/TemplatesPage.js';
+import SettingsPage from '../src/pages/SettingsPage.js';
 
 window.addEventListener('DOMContentLoaded', () => {
   // Initialize sidebar
@@ -14,10 +17,25 @@ window.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       content.classList.remove('fade-out');
       
-      if (page === 'send') {
-        SendEmailPage();
-      } else {
-        HomePage();
+      // Load the requested page
+      switch (page) {
+        case 'home':
+          HomePage();
+          break;
+        case 'send':
+          SendEmailPage();
+          break;
+        case 'drafts':
+          DraftsPage();
+          break;
+        case 'templates':
+          TemplatesPage();
+          break;
+        case 'settings':
+          SettingsPage();
+          break;
+        default:
+          HomePage();
       }
       
       // Add fade-in animation

@@ -148,24 +148,20 @@ Software Developer</textarea>
     </div>
   `;
   
-  content.appendChild(container);
-  
+  scrollContainer.appendChild(container);
+  content.appendChild(scrollContainer);
+
   // Add tab switching functionality
   const tabs = container.querySelectorAll('.tab');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      // Remove active class from all tabs
       tabs.forEach(t => t.classList.remove('active'));
-      
-      // Add active class to clicked tab
       tab.classList.add('active');
-      
-      // Hide all tab content
+
       document.querySelectorAll('.tab-content').forEach(content => {
         content.classList.remove('active');
       });
-      
-      // Show selected tab content
+
       const tabId = tab.getAttribute('data-tab');
       document.getElementById(`${tabId}-tab`).classList.add('active');
     });

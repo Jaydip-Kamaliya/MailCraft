@@ -131,5 +131,15 @@ export default function TemplatesPage() {
     </div>
   `;
   
-  content.appendChild(container);
+  scrollContainer.appendChild(container);
+  content.appendChild(scrollContainer);
+
+  // Add event listeners after content is injected
+  document.getElementById('quick-send').addEventListener('click', () => {
+    callback('send');
+  });
+
+  document.getElementById('quick-draft').addEventListener('click', () => {
+    callback('drafts');
+  });
 }

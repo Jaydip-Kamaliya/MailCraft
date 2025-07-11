@@ -1,3 +1,5 @@
+import PreviewModal from './PreviewModal.js';
+
 export default function SendEmailForm() {
   const container = document.createElement('div');
   container.className = 'send-email-form';
@@ -158,7 +160,39 @@ export default function SendEmailForm() {
 
   // Preview button
   previewBtn.addEventListener('click', () => {
-    alert('Preview functionality will be implemented soon!');
+    // Gather form data (without password)
+    const sender = container.querySelector('#sender-email').value;
+    const to = container.querySelector('#to').value;
+    const cc = container.querySelector('#cc').value;
+    const bcc = container.querySelector('#bcc').value;
+    const subject = container.querySelector('#subject').value;
+    const body = container.querySelector('#body').value;
+    
+    // Collect file names
+    const attachments = [];
+    container.querySelectorAll('.attachment-item span').forEach(file => {
+      attachments.push(file.textContent);
+    });
+
+    PreviewModal(
+      { sender, to, cc, bcc, subject, body, attachments },
+      () => {
+        // Send callback
+        container.querySelector('#email-form').dispatchEvent(new Event('submit'));
+      },
+      () => {
+        // Schedule callback
+        alert('Scheduling functionality will be implemented soon!');
+        // For now, we'll just schedule by adding a hidden field
+        const scheduleInput = document.createElement('input');
+        scheduleInput.type = 'hidden';
+        scheduleInput.name = 'schedule';
+        scheduleInput.value = 'true';
+        container.querySelector('#email-form').appendChild(scheduleInput);
+        container.querySelector('#email-form').dispatchEvent(new Event('submit'));
+        scheduleInput.remove();
+      }
+    );
   });
 
   // Templates button
@@ -177,6 +211,8 @@ export default function SendEmailForm() {
     const bcc = container.querySelector('#bcc').value;
     const subject = container.querySelector('#subject').value;
     const body = container.querySelector('#body').value;
+    const isScheduled = e.submitter?.id === 'schedule-btn' || 
+                        e.submitter?.classList.contains('schedule-action');
 
     // Collect file names (no actual file content, you can update this later)
     const attachments = [];
@@ -203,14 +239,15 @@ export default function SendEmailForm() {
           bcc,
           subject,
           body,
-          attachments
+          attachments,
+          schedule: isScheduled
         })
       });
 
       const result = await response.json();
 
       if (response.ok && result.status === 'sent') {
-        alert('Email sent successfully!');
+        alert(isScheduled ? 'Email scheduled successfully!' : 'Email sent successfully!');
       } else if (result.status === 'scheduled') {
         alert('Email scheduled successfully!');
       } else {

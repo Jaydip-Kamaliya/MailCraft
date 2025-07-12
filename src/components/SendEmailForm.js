@@ -218,8 +218,8 @@ export default function SendEmailForm() {
   fetch('http://localhost:5000/api/credentials')
     .then(res => res.json())
     .then(data => {
-      if (data.sender && data.password) {
-        emailInput.value = data.sender;
+      if (data.email && data.password) {
+        emailInput.value = data.email;
         passInput.value = data.password;
         showCredButton = false;
       } else {
@@ -228,16 +228,36 @@ export default function SendEmailForm() {
     });
 
   showSetCredsButton.addEventListener('click', () => {
-    const sender = prompt('Enter your email:');
-    const password = prompt('Enter your app password:');
-    if (sender && password) {
-      fetch('http://localhost:5000/api/credentials', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sender, password })
+      const sender = emailInput.value.trim();
+      const password = passInput.value.trim();
+
+      if (!sender || !password) {
+          alert('Both email and password are required.');
+          return;
+      }
+
+      // POST to save-credentials endpoint
+      fetch('http://localhost:5000/api/save-credentials', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+              email: sender, 
+              password: password 
+          })
       })
-      .then(() => location.reload());
-    }
+      .then(response => response.json())
+      .then(data => {
+          if (data.status === 'saved') {
+              alert('Credentials saved successfully!');
+              // Update UI without reloading
+              showSetCredsButton.style.display = 'none';
+          } else {
+              alert('Failed to save credentials.');
+          }
+      })
+      .catch(() => {
+          alert('Error connecting to server');
+      });
   });
 
   // Form submission - REAL EMAIL API call

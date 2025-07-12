@@ -7,6 +7,7 @@ import uuid
 from dateutil import parser
 import json
 import os
+from pathlib import Path
 
 USER_CREDENTIALS_FILE = "backend/user_credentials.json"
 
@@ -84,8 +85,12 @@ def save_credentials():
     password = data.get('password')
 
     if email and password:
+        # Ensure directory exists
+        creds_dir = Path('backend')
+        creds_dir.mkdir(exist_ok=True)
+        
         creds = {'email': email, 'password': password}
-        with open('user_credentials.json', 'w') as f:
+        with open(USER_CREDENTIALS_FILE, 'w') as f:
             json.dump(creds, f)
         return jsonify({'status': 'saved'})
     return jsonify({'status': 'error'}), 400

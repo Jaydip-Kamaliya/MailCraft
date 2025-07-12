@@ -4,6 +4,7 @@ from flask_apscheduler import APScheduler
 from mailer import send_email
 from datetime import datetime
 import uuid
+from dateutil import parser
 
 app = Flask(__name__)
 CORS(app)
@@ -35,7 +36,7 @@ def send():
     if schedule_time:
         # Parse the datetime string
         try:
-            schedule_dt = datetime.strptime(schedule_time, '%Y-%m-%d %H:%M:%S')
+            schedule_dt = parser.isoparse(schedule_time)
             job_id = str(uuid.uuid4())
 
             scheduler.add_job(

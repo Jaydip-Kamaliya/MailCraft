@@ -222,6 +222,11 @@ export default function SendEmailForm() {
         emailInput.value = data.email;
         passInput.value = data.password;
         showCredButton = false;
+        
+        // Auto-hide save credentials button
+        if (showSetCredsButton.parentNode) {
+            showSetCredsButton.parentNode.removeChild(showSetCredsButton);
+        }
       } else {
         showCredButton = true;
       }
@@ -229,13 +234,22 @@ export default function SendEmailForm() {
 
   showSetCredsButton.addEventListener('click', () => {
       const sender = emailInput.value.trim();
-      const password = passInput.value.trim();
-
-      if (!sender || !password) {
-          alert('Both email and password are required.');
+      let password = passInput.value.trim();
+      
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(sender)) {
+          alert('Please enter a valid email address.');
           return;
       }
-
+      
+      // Validate password (remove spaces and check if empty)
+      password = password.replace(/\s/g, '');
+      if (!password) {
+          alert('App password cannot be empty or contain only spaces.');
+          return;
+      }
+      
       // POST to save-credentials endpoint
       fetch('http://localhost:5000/api/save-credentials', {
           method: 'POST',
@@ -249,10 +263,11 @@ export default function SendEmailForm() {
       .then(data => {
           if (data.status === 'saved') {
               alert('Credentials saved successfully!');
-              // Update UI without reloading
+              // Update state and UI without reloading
+              showCredButton = false;
               showSetCredsButton.style.display = 'none';
           } else {
-              alert('Failed to save credentials.');
+              alert('Failed to save credentials: ' + (data.message || ''));
           }
       })
       .catch(() => {
@@ -379,30 +394,6 @@ export default function SendEmailForm() {
   // Watch for user input in email or password
   emailInput.addEventListener('input', tryShowCredButton);
   passInput.addEventListener('input', tryShowCredButton);
-
-  // When clicked, save credentials to backend
-  showSetCredsButton.addEventListener('click', () => {
-    const sender = emailInput.value.trim();
-    const password = passInput.value.trim();
-
-    if (!sender || !password) {
-      alert('Both email and password are required.');
-      return;
-    }
-
-    fetch('http://localhost:5000/api/credentials', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sender, password })
-    })
-      .then(() => {
-        alert('Credentials saved successfully!');
-        location.reload(); // Reload so email/password are auto-filled
-      })
-      .catch(() => {
-        alert('Failed to save credentials. Try again.');
-      });
-  });
 
   return container;
 }

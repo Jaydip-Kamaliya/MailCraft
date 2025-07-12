@@ -8,6 +8,7 @@ from dateutil import parser
 import json
 import os
 from pathlib import Path
+import re
 
 USER_CREDENTIALS_FILE = "backend/user_credentials.json"
 
@@ -85,6 +86,15 @@ def save_credentials():
     password = data.get('password')
 
     if email and password:
+        # Validate email format
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+            return jsonify({'status': 'error', 'message': 'Invalid email format'}), 400
+            
+        # Remove spaces from password
+        password = password.replace(" ", "")
+        if not password:
+            return jsonify({'status': 'error', 'message': 'Password cannot be empty'}), 400
+
         # Ensure directory exists
         creds_dir = Path('backend')
         creds_dir.mkdir(exist_ok=True)
@@ -93,7 +103,7 @@ def save_credentials():
         with open(USER_CREDENTIALS_FILE, 'w') as f:
             json.dump(creds, f)
         return jsonify({'status': 'saved'})
-    return jsonify({'status': 'error'}), 400
+    return jsonify({'status': 'error', 'message': 'Email and password required'}), 400
 
 if __name__ == '__main__':
     app.run(port=5000)

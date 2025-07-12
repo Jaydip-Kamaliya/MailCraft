@@ -14,22 +14,22 @@ export default function SendEmailForm() {
 
   function showNotification(message, isError = false) {
     // Remove existing notifications
-    const existingNotif = document.querySelector('.form-notification');
+    const existingNotif = document.querySelector('.global-notification');
     if (existingNotif) existingNotif.remove();
     
     const notification = document.createElement('div');
-    notification.className = `form-notification ${isError ? 'error' : 'success'}`;
+    notification.className = `global-notification ${isError ? 'error' : 'success'}`;
     notification.textContent = message;
     
-    const formHeader = container.querySelector('.form-header');
-    formHeader.insertAdjacentElement('afterend', notification);
+    // Append to body instead of form
+    document.body.appendChild(notification);
     
     // Auto-remove after 3 seconds
     setTimeout(() => {
       if (notification.parentNode) {
         notification.parentNode.removeChild(notification);
       }
-    }, 3000);
+    }, 5000);
   }
   
   container.innerHTML = `

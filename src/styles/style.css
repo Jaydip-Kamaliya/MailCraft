@@ -1233,22 +1233,28 @@ input:checked + .slider:before {
   position: relative;
 }
 
-.form-notification {
+/* Add to style.css */
+.global-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
   padding: 12px 20px;
-  margin: 15px 0;
   border-radius: 4px;
   font-size: 14px;
-  position: relative;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
   animation: fadeIn 0.3s ease-in;
+  max-width: 90%;
+  text-align: center;
 }
 
-.form-notification.success {
+.global-notification.success {
   background-color: #d4edda;
   color: #155724;
   border: 1px solid #c3e6cb;
 }
 
-.form-notification.error {
+.global-notification.error {
   background-color: #f8d7da;
   color: #721c24;
   border: 1px solid #f5c6cb;

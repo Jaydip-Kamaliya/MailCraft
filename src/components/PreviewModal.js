@@ -74,24 +74,27 @@ export default function PreviewModal(emailData, onSend, onSchedule) {
     document.body.removeChild(modal);
   });
 
+    const sendBtn = modalContent.querySelector('#send-btn');
+    const scheduleBtn = modalContent.querySelector('#schedule-btn');
+
     const requiredFields = ['sender', 'to'];
     const isValid = requiredFields.every(field => emailData[field]?.trim());
 
     if (!isValid) {
-        sendBtn.disabled = true;
-        scheduleBtn.disabled = true;
-        
-        const tooltip = document.createElement('span');
-        tooltip.className = 'tooltiptext';
-        tooltip.textContent = 'Missing required fields: Sender and To';
-        
-        const tooltipContainer = document.createElement('div');
-        tooltipContainer.className = 'tooltip';
-        tooltipContainer.appendChild(sendBtn.cloneNode(true));
-        tooltipContainer.appendChild(tooltip);
-        
-        sendBtn.replaceWith(tooltipContainer);
-        sendBtn.disabled = true;
+      sendBtn.disabled = true;
+      scheduleBtn.disabled = true;
+      
+      const tooltip = document.createElement('span');
+      tooltip.className = 'tooltiptext';
+      tooltip.textContent = 'Missing required fields: Sender and To';
+      
+      const tooltipContainer = document.createElement('div');
+      tooltipContainer.className = 'tooltip';
+      tooltipContainer.appendChild(sendBtn.cloneNode(true));
+      tooltipContainer.appendChild(tooltip);
+      
+      sendBtn.replaceWith(tooltipContainer);
+      sendBtn.disabled = true;
     }
 
   return modal;

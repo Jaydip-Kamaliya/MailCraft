@@ -5,6 +5,7 @@ import time
 import threading
 from datetime import datetime, timedelta
 from email.message import EmailMessage
+import json
 
 def send_email(sender, password, recipient, subject, body, attachments=None, cc=None, bcc=None):
     try:
@@ -37,6 +38,7 @@ def send_email(sender, password, recipient, subject, body, attachments=None, cc=
         with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
             smtp.login(sender, password)
             smtp.send_message(msg, to_addrs=all_recipients)
+            print(f"Sending email to: {all_recipients}")
 
         return True, None
 
@@ -44,9 +46,9 @@ def send_email(sender, password, recipient, subject, body, attachments=None, cc=
         return False, str(e)
     
     
-def schedule_email(sender, password, recipient, subject, body, attachment=None, cc=None, bcc=None, send_datetime=None):
+def schedule_email(sender, password, recipient, subject, body, attachments=None, cc=None, bcc=None, send_datetime=None):
     def send_at_scheduled_time():
-        success, msg = send_email(sender, password, recipient, subject, body, attachment, cc, bcc)
+        success, msg = send_email(sender, password, recipient, subject, body, attachments, cc, bcc)
         if success:
             print("Scheduled email sent successfully.")
         else:
@@ -58,8 +60,24 @@ def schedule_email(sender, password, recipient, subject, body, attachment=None, 
 
         if delay <= 0:
             print("Scheduled time is in the past!")
-            return
+            return False, "Scheduled time is in the past"
 
         threading.Timer(delay, send_at_scheduled_time).start()
+        return True, "Email scheduled successfully"
     else:
-        send_at_scheduled_time()
+        success, msg = send_email(sender, password, recipient, subject, body, attachments, cc, bcc)
+        return success, msg
+
+# Add this function to run the scheduler in a separate thread
+def start_scheduler():
+    def run_scheduler():
+        while True:
+            schedule.run_pending()
+            time.sleep(1)
+            
+    thread = threading.Thread(target=run_scheduler)
+    thread.daemon = True
+    thread.start()
+
+# Call this at the end of the file
+start_scheduler()

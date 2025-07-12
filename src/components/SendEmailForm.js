@@ -1,4 +1,5 @@
 import PreviewModal from './PreviewModal.js';
+import ScheduleModal from './ScheduleModal.js';
 
 export default function SendEmailForm() {
   const container = document.createElement('div');
@@ -182,15 +183,15 @@ export default function SendEmailForm() {
       },
       () => {
         // Schedule callback
-        alert('Scheduling functionality will be implemented soon!');
-        // For now, we'll just schedule by adding a hidden field
-        const scheduleInput = document.createElement('input');
-        scheduleInput.type = 'hidden';
-        scheduleInput.name = 'schedule';
-        scheduleInput.value = 'true';
-        container.querySelector('#email-form').appendChild(scheduleInput);
-        container.querySelector('#email-form').dispatchEvent(new Event('submit'));
-        scheduleInput.remove();
+        ScheduleModal((dateTime) => {
+          // Handle scheduling
+          const scheduleInput = document.createElement('input');
+          scheduleInput.type = 'hidden';
+          scheduleInput.name = 'schedule';
+          scheduleInput.value = dateTime ? dateTime.toISOString() : 'now';
+          container.querySelector('#email-form').appendChild(scheduleInput);
+          container.querySelector('#email-form').dispatchEvent(new Event('submit'));
+        });
       }
     );
   });
@@ -201,9 +202,28 @@ export default function SendEmailForm() {
   });
 
   // Form submission - REAL EMAIL API call
-  container.querySelector('#email-form').addEventListener('submit', async (e) => {
+  async function handleFormSubmit(e) {
     e.preventDefault();
+    
+    // Show loading state
+    const sendButton = container.querySelector('.btn-primary');
+    const originalText = sendButton.textContent;
+    sendButton.textContent = '';
+    sendButton.classList.add('loading');
+    sendButton.disabled = true;
 
+    const form = container.querySelector('#email-form');
+    const overlay = document.createElement('div');
+    overlay.className = 'loading-overlay';
+    overlay.innerHTML = `
+      <div class="loading-spinner"></div>
+    `;
+    form.appendChild(overlay);
+    
+    // Get schedule data if exists
+    const scheduleInput = container.querySelector('input[name="schedule"]');
+    const scheduleTime = scheduleInput ? scheduleInput.value : null;
+    
     const sender = container.querySelector('#sender-email').value;
     const password = container.querySelector('#app-password').value;
     const to = container.querySelector('#to').value;
@@ -211,26 +231,24 @@ export default function SendEmailForm() {
     const bcc = container.querySelector('#bcc').value;
     const subject = container.querySelector('#subject').value;
     const body = container.querySelector('#body').value;
-    const isScheduled = e.submitter?.id === 'schedule-btn' || 
-                        e.submitter?.classList.contains('schedule-action');
-
-    // Collect file names (no actual file content, you can update this later)
+    
+    // Collect file names
     const attachments = [];
-    document.querySelectorAll('.attachment-item span').forEach(file => {
+    container.querySelectorAll('.attachment-item span').forEach(file => {
       attachments.push(file.textContent);
     });
 
     if (!sender || !password || !to) {
       alert('Please fill all required fields.');
+      container.querySelector('.btn-primary').textContent = originalText;
+      container.querySelector('.btn-primary').disabled = false;
       return;
     }
 
     try {
       const response = await fetch('http://localhost:5000/api/send', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sender,
           password,
@@ -240,25 +258,52 @@ export default function SendEmailForm() {
           subject,
           body,
           attachments,
-          schedule: isScheduled
+          schedule: scheduleTime
         })
       });
 
       const result = await response.json();
 
-      if (response.ok && result.status === 'sent') {
-        alert(isScheduled ? 'Email scheduled successfully!' : 'Email sent successfully!');
-      } else if (result.status === 'scheduled') {
-        alert('Email scheduled successfully!');
+      if (response.ok) {
+        if (result.status === 'scheduled') {
+          alert('Email scheduled successfully!');
+        } else {
+          alert('Email sent successfully!');
+        }
+        
+        // Reset form by clearing fields
+        container.querySelector('#sender-email').value = '';
+        container.querySelector('#app-password').value = '';
+        container.querySelector('#to').value = '';
+        container.querySelector('#cc').value = '';
+        container.querySelector('#bcc').value = '';
+        container.querySelector('#subject').value = '';
+        container.querySelector('#body').value = '';
+        container.querySelector('#attachments-list').innerHTML = '';
       } else {
         alert('Error: ' + result.message);
       }
-
     } catch (err) {
       console.error('Failed to send email:', err);
       alert('An unexpected error occurred. Check your server.');
+    } finally {
+      // Remove loading overlay
+      if (overlay && overlay.parentNode === form) {
+        form.removeChild(overlay);
+      }      
+
+      // Reset button state
+      sendButton.textContent = originalText;
+      sendButton.classList.remove('loading');
+      sendButton.disabled = false;
+      
+      // Remove schedule input if exists
+      if (scheduleInput) scheduleInput.remove();
     }
-  });
+  }
+
+  // Attach the event listener
+  container.querySelector('#email-form').addEventListener('submit', handleFormSubmit);
 
   return container;
 }

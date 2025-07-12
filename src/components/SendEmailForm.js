@@ -4,6 +4,13 @@ import ScheduleModal from './ScheduleModal.js';
 export default function SendEmailForm() {
   const container = document.createElement('div');
   container.className = 'send-email-form';
+
+  const showSetCredsButton = document.createElement('button');
+  showSetCredsButton.className = 'btn-primary';
+  showSetCredsButton.textContent = 'Set Email Credentials';
+  showSetCredsButton.style.marginBottom = '20px';
+
+  let emailInput, passInput;
   
   container.innerHTML = `
     <div class="form-header">
@@ -105,6 +112,12 @@ export default function SendEmailForm() {
   const ccBccFields = container.querySelector('.cc-bcc-fields');
   const togglePassword = container.querySelector('#toggle-password');
   const passwordInput = container.querySelector('#app-password');
+  emailInput = container.querySelector('#sender-email');
+  passInput = container.querySelector('#app-password');
+
+  // Track if user filled both fields and no credentials exist
+  let showCredButton = false;
+
   const addAttachmentBtn = container.querySelector('#add-attachment');
   const attachmentsList = container.querySelector('#attachments-list');
   const previewBtn = container.querySelector('#preview-btn');
@@ -199,6 +212,32 @@ export default function SendEmailForm() {
   // Templates button
   templatesBtn.addEventListener('click', () => {
     alert('Template functionality will be implemented soon!');
+  });
+
+  // Check if credentials exist
+  fetch('http://localhost:5000/api/credentials')
+    .then(res => res.json())
+    .then(data => {
+      if (data.sender && data.password) {
+        emailInput.value = data.sender;
+        passInput.value = data.password;
+        showCredButton = false;
+      } else {
+        showCredButton = true;
+      }
+    });
+
+  showSetCredsButton.addEventListener('click', () => {
+    const sender = prompt('Enter your email:');
+    const password = prompt('Enter your app password:');
+    if (sender && password) {
+      fetch('http://localhost:5000/api/credentials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sender, password })
+      })
+      .then(() => location.reload());
+    }
   });
 
   // Form submission - REAL EMAIL API call
@@ -304,6 +343,46 @@ export default function SendEmailForm() {
 
   // Attach the event listener
   container.querySelector('#email-form').addEventListener('submit', handleFormSubmit);
+
+  function tryShowCredButton() {
+    if (showCredButton && emailInput.value && passInput.value) {
+      // Insert after password field
+      const passwordGroup = container.querySelector('#app-password').closest('.form-group');
+      passwordGroup.insertAdjacentElement('afterend', showSetCredsButton);
+    } else {
+      if (showSetCredsButton.parentNode) {
+        showSetCredsButton.parentNode.removeChild(showSetCredsButton);
+      }
+    }
+  }
+
+  // Watch for user input in email or password
+  emailInput.addEventListener('input', tryShowCredButton);
+  passInput.addEventListener('input', tryShowCredButton);
+
+  // When clicked, save credentials to backend
+  showSetCredsButton.addEventListener('click', () => {
+    const sender = emailInput.value.trim();
+    const password = passInput.value.trim();
+
+    if (!sender || !password) {
+      alert('Both email and password are required.');
+      return;
+    }
+
+    fetch('http://localhost:5000/api/credentials', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sender, password })
+    })
+      .then(() => {
+        alert('Credentials saved successfully!');
+        location.reload(); // Reload so email/password are auto-filled
+      })
+      .catch(() => {
+        alert('Failed to save credentials. Try again.');
+      });
+  });
 
   return container;
 }

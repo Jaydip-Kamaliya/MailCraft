@@ -5,6 +5,10 @@ from mailer import send_email
 from datetime import datetime
 import uuid
 from dateutil import parser
+import json
+import os
+
+USER_CREDENTIALS_FILE = "backend/user_credentials.json"
 
 app = Flask(__name__)
 CORS(app)
@@ -64,6 +68,27 @@ def send_email_job(sender, password, to, subject, body, attachments, cc, bcc):
         print("Scheduled email sent successfully.")
     else:
         print("Scheduled email failed:", error)
+
+@app.route('/api/credentials', methods=['GET'])
+def get_credentials():
+    if os.path.exists(USER_CREDENTIALS_FILE):
+        with open(USER_CREDENTIALS_FILE, 'r') as f:
+            data = json.load(f)
+            return jsonify(data)
+    return jsonify({})  # Empty if nothing saved
+
+@app.route('/api/save-credentials', methods=['POST'])
+def save_credentials():
+    data = request.json
+    email = data.get('email')
+    password = data.get('password')
+
+    if email and password:
+        creds = {'email': email, 'password': password}
+        with open('user_credentials.json', 'w') as f:
+            json.dump(creds, f)
+        return jsonify({'status': 'saved'})
+    return jsonify({'status': 'error'}), 400
 
 if __name__ == '__main__':
     app.run(port=5000)

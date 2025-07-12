@@ -11,6 +11,26 @@ export default function SendEmailForm() {
   showSetCredsButton.style.marginBottom = '20px';
 
   let emailInput, passInput;
+
+  function showNotification(message, isError = false) {
+    // Remove existing notifications
+    const existingNotif = document.querySelector('.form-notification');
+    if (existingNotif) existingNotif.remove();
+    
+    const notification = document.createElement('div');
+    notification.className = `form-notification ${isError ? 'error' : 'success'}`;
+    notification.textContent = message;
+    
+    const formHeader = container.querySelector('.form-header');
+    formHeader.insertAdjacentElement('afterend', notification);
+    
+    // Auto-remove after 3 seconds
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 3000);
+  }
   
   container.innerHTML = `
     <div class="form-header">
@@ -211,7 +231,7 @@ export default function SendEmailForm() {
 
   // Templates button
   templatesBtn.addEventListener('click', () => {
-    alert('Template functionality will be implemented soon!');
+    showNotification('Template functionality will be implemented soon!', true);
   });
 
   // Check if credentials exist
@@ -239,14 +259,14 @@ export default function SendEmailForm() {
       // Validate email format
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(sender)) {
-          alert('Please enter a valid email address.');
+          showNotification('Please enter a valid email address.', true);
           return;
       }
       
       // Validate password (remove spaces and check if empty)
       password = password.replace(/\s/g, '');
       if (!password) {
-          alert('App password cannot be empty or contain only spaces.');
+          showNotification('App password cannot be empty or contain only spaces.', true);
           return;
       }
       
@@ -262,16 +282,15 @@ export default function SendEmailForm() {
       .then(response => response.json())
       .then(data => {
           if (data.status === 'saved') {
-              alert('Credentials saved successfully!');
-              // Update state and UI without reloading
-              showCredButton = false;
+              showNotification('Credentials saved successfully!');
+              // Update UI without reloading
               showSetCredsButton.style.display = 'none';
           } else {
-              alert('Failed to save credentials: ' + (data.message || ''));
+              showNotification(`Failed to save credentials: ${data.message || ''}`, true);
           }
       })
       .catch(() => {
-          alert('Error connecting to server');
+          showNotification('Error connecting to server', true);
       });
   });
 
@@ -313,7 +332,7 @@ export default function SendEmailForm() {
     });
 
     if (!sender || !password || !to) {
-      alert('Please fill all required fields.');
+      showNotification('Please fill all required fields.', true);
       container.querySelector('.btn-primary').textContent = originalText;
       container.querySelector('.btn-primary').disabled = false;
       return;
@@ -340,9 +359,9 @@ export default function SendEmailForm() {
 
       if (response.ok) {
         if (result.status === 'scheduled') {
-          alert('Email scheduled successfully!');
+          showNotification('Email scheduled successfully!');
         } else {
-          alert('Email sent successfully!');
+          showNotification('Email sent successfully!');
         }
         
         // Reset form by clearing fields
@@ -355,11 +374,11 @@ export default function SendEmailForm() {
         container.querySelector('#body').value = '';
         container.querySelector('#attachments-list').innerHTML = '';
       } else {
-        alert('Error: ' + result.message);
+        showNotification('Error: ' + result.message, true);
       }
     } catch (err) {
       console.error('Failed to send email:', err);
-      alert('An unexpected error occurred. Check your server.');
+      showNotification('An unexpected error occurred. Check your server.', true);
     } finally {
       // Remove loading overlay
       if (overlay && overlay.parentNode === form) {

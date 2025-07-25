@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 
 USER_CREDENTIALS_FILE = "backend/user_credentials.json"
+DRAFTS_FILE = "backend/drafts.json"
 
 app = Flask(__name__)
 CORS(app)
@@ -104,6 +105,63 @@ def save_credentials():
             json.dump(creds, f)
         return jsonify({'status': 'saved'})
     return jsonify({'status': 'error', 'message': 'Email and password required'}), 400
+
+@app.route('/api/drafts', methods=['GET'])
+def get_drafts():
+    if os.path.exists(DRAFTS_FILE):
+        with open(DRAFTS_FILE, 'r') as f:
+            return jsonify(json.load(f))
+    return jsonify([])
+
+@app.route('/api/drafts/<draft_id>', methods=['DELETE'])
+def delete_draft(draft_id):
+    if os.path.exists(DRAFTS_FILE):
+        with open(DRAFTS_FILE, 'r') as f:
+            drafts = json.load(f)
+        
+        # Filter out the deleted draft
+        updated_drafts = [d for d in drafts if d['id'] != draft_id]
+        
+        with open(DRAFTS_FILE, 'w') as f:
+            json.dump(updated_drafts, f)
+        
+        return jsonify({'status': 'deleted'})
+    return jsonify({'status': 'error'}), 404
+
+@app.route('/api/save-draft', methods=['POST'])
+def save_draft():
+    data = request.json
+    if not data:
+        return jsonify({'status': 'error'}), 400
+    
+    # Generate draft ID
+    draft_id = str(uuid.uuid4())
+    draft = {
+        'id': draft_id,
+        'sender': data.get('sender'),
+        'to': data.get('to'),
+        'cc': data.get('cc'),
+        'bcc': data.get('bcc'),
+        'subject': data.get('subject'),
+        'body': data.get('body'),
+        'attachments': data.get('attachments', []),
+        'createdAt': datetime.now().isoformat()
+    }
+    
+    # Load existing drafts
+    drafts = []
+    if os.path.exists(DRAFTS_FILE):
+        with open(DRAFTS_FILE, 'r') as f:
+            drafts = json.load(f)
+    
+    # Add new draft
+    drafts.append(draft)
+    
+    # Save back to file
+    with open(DRAFTS_FILE, 'w') as f:
+        json.dump(drafts, f)
+    
+    return jsonify({'status': 'saved', 'id': draft_id})
 
 if __name__ == '__main__':
     app.run(port=5000)

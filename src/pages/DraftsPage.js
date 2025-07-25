@@ -7,13 +7,16 @@ export default function DraftsPage() {
   
   const container = document.createElement('div');
   container.className = 'drafts-container fade-in';
+
+  let allDrafts = [];
   
+  // Set the basic HTML structure for the page
   container.innerHTML = `
     <div class="drafts-header">
       <h2>Drafts</h2>
       <div class="header-actions">
         <div class="search-container">
-          <input type="text" placeholder="Search drafts..." />
+          <input type="text" id="draft-search" placeholder="Search drafts..." />
           <svg viewBox="0 0 24 24">
             <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
           </svg>
@@ -26,55 +29,7 @@ export default function DraftsPage() {
       </div>
     </div>
     
-    <div class="drafts-list">
-      <div class="draft-card">
-        <div class="draft-header">
-          <div class="draft-title">Project Proposal</div>
-          <div class="draft-time">Yesterday, 4:32 PM</div>
-        </div>
-        <div class="draft-preview">Hi team, I've attached the proposal for our upcoming project. Please review and let me know your thoughts...</div>
-        <div class="draft-actions">
-          <button class="btn-outline">Edit</button>
-          <button class="btn-outline delete">Delete</button>
-        </div>
-      </div>
-      
-      <div class="draft-card">
-        <div class="draft-header">
-          <div class="draft-title">Client Meeting Follow-up</div>
-          <div class="draft-time">Jun 12, 2:15 PM</div>
-        </div>
-        <div class="draft-preview">Dear Alex, It was great meeting with you today. As discussed, I'm sending over the documents...</div>
-        <div class="draft-actions">
-          <button class="btn-outline">Edit</button>
-          <button class="btn-outline delete">Delete</button>
-        </div>
-      </div>
-      
-      <div class="draft-card">
-        <div class="draft-header">
-          <div class="draft-title">Monthly Newsletter</div>
-          <div class="draft-time">Jun 5, 10:45 AM</div>
-        </div>
-        <div class="draft-preview">Hello subscribers, Welcome to our June newsletter! This month we're excited to announce several new features...</div>
-        <div class="draft-actions">
-          <button class="btn-outline">Edit</button>
-          <button class="btn-outline delete">Delete</button>
-        </div>
-      </div>
-      
-      <div class="draft-card">
-        <div class="draft-header">
-          <div class="draft-title">Job Application</div>
-          <div class="draft-time">May 28, 3:20 PM</div>
-        </div>
-        <div class="draft-preview">Dear Hiring Manager, I am writing to express my interest in the Senior Developer position...</div>
-        <div class="draft-actions">
-          <button class="btn-outline">Edit</button>
-          <button class="btn-outline delete">Delete</button>
-        </div>
-      </div>
-    </div>
+    <div class="drafts-list" id="drafts-list"></div>
     
     <div class="empty-state" id="empty-drafts" style="display: none;">
       <svg viewBox="0 0 24 24">
@@ -82,20 +37,181 @@ export default function DraftsPage() {
       </svg>
       <h3>No drafts yet</h3>
       <p>Your saved drafts will appear here</p>
-      <button class="btn-primary">Create New Draft</button>
+      <button class="btn-primary" id="create-draft">Create New Draft</button>
     </div>
   `;
+
+  // Get references to elements AFTER they have been created by innerHTML
+  const draftsList = container.querySelector('#drafts-list');
+  const searchInput = container.querySelector('#draft-search');
+  const createDraftBtn = container.querySelector('#create-draft');
+
+  // --- Helper Functions ---
+
+  function renderDrafts(drafts) {
+    const emptyState = container.querySelector('#empty-drafts');
+    
+    if (drafts.length === 0) {
+      draftsList.innerHTML = '';
+      emptyState.style.display = 'flex';
+      return;
+    }
+    
+    emptyState.style.display = 'none';
+    draftsList.innerHTML = '';
+    
+    drafts.forEach(draft => {
+      const draftCard = document.createElement('div');
+      draftCard.className = 'draft-card';
+      draftCard.dataset.id = draft.id;
+      
+      draftCard.innerHTML = `
+        <div class="draft-header">
+          <div class="draft-title">${draft.subject || 'No Subject'}</div>
+          <div class="draft-time">${formatDate(draft.createdAt)}</div>
+        </div>
+        <div class="draft-preview">${draft.body.substring(0, 100)}...</div>
+        <div class="draft-actions">
+          <button class="btn-outline edit-draft">Edit</button>
+          <button class="btn-outline delete delete-draft">Delete</button>
+        </div>
+      `;
+      
+      draftsList.appendChild(draftCard);
+    });
+  }
+
+  function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
   
+  // This function was defined twice in your original code.
+  // We now use this single function for the preview modal.
+  function showDraftPreview(draft) {
+    const modal = document.createElement('div');
+    modal.className = 'draft-preview-modal';
+    modal.innerHTML = `
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>${draft.subject || 'No Subject'}</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>To:</strong> ${draft.to || ''}</p>
+          ${draft.cc ? `<p><strong>CC:</strong> ${draft.cc}</p>` : ''}
+          ${draft.bcc ? `<p><strong>BCC:</strong> ${draft.bcc}</p>` : ''}
+          <div class="draft-body">${draft.body}</div>
+          ${draft.attachments.length > 0 ? `
+            <div class="attachments">
+              <strong>Attachments:</strong>
+              <ul>
+                ${draft.attachments.map(a => `<li>${a.name}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    modal.querySelector('.close-modal').addEventListener('click', () => {
+      modal.remove();
+    });
+  }
+
+  async function fetchDrafts() {
+    try {
+      const response = await fetch('http://localhost:5000/api/drafts');
+      if (!response.ok) throw new Error('Failed to fetch drafts');
+      
+      const drafts = await response.json();
+      allDrafts = drafts;
+      renderDrafts(drafts);
+    } catch (error) {
+      console.error('Error fetching drafts:', error);
+      // I've commented this out as the showNotification function was not provided.
+      // showNotification('Failed to load drafts', true); 
+      renderDrafts([]);
+    }
+  }
+
+  // --- Event Listeners ---
+
+  // Search functionality
+  searchInput.addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    const filtered = allDrafts.filter(draft => 
+      draft.subject?.toLowerCase().includes(term) || 
+      draft.body?.toLowerCase().includes(term)
+    );
+    renderDrafts(filtered);
+  });
+
+  // "Create New Draft" button
+  createDraftBtn?.addEventListener('click', () => {
+    const event = new CustomEvent('changePage', {
+      detail: { page: 'send-email' }
+    });
+    document.dispatchEvent(event);
+  });
+
+  // A single, combined listener for preview, edit, and delete actions.
+  draftsList.addEventListener('click', async (e) => {
+    const draftCard = e.target.closest('.draft-card');
+    if (!draftCard) return;
+
+    const draftId = draftCard.dataset.id;
+    const draft = allDrafts.find(d => d.id === draftId);
+    if (!draft) return;
+
+    // Action 1: Delete button clicked
+    if (e.target.classList.contains('delete-draft')) {
+      try {
+        const response = await fetch(`http://localhost:5000/api/drafts/${draftId}`, {
+          method: 'DELETE'
+        });
+        if (!response.ok) throw new Error('Failed to delete draft');
+        
+        allDrafts = allDrafts.filter(d => d.id !== draftId);
+        renderDrafts(allDrafts);
+        // showNotification('Draft deleted successfully');
+      } catch (error) {
+        console.error('Error deleting draft:', error);
+        // showNotification('Failed to delete draft', true);
+      }
+      return;
+    }
+
+    // Action 2: Edit button clicked
+    if (e.target.classList.contains('edit-draft')) {
+      const draftData = encodeURIComponent(JSON.stringify(draft));
+      const event = new CustomEvent('changePage', {
+        detail: { 
+          page: 'send-email',
+          params: `?draft=${draftData}`
+        }
+      });
+      document.dispatchEvent(event);
+      return;
+    }
+    
+    // Action 3: Card clicked for preview
+    if (!e.target.closest('.draft-actions')) {
+      showDraftPreview(draft);
+    }
+  });
+
+  // Fetch the initial data
+  fetchDrafts();
+
+  // Add the fully constructed page to the DOM
   scrollContainer.appendChild(container);
   content.appendChild(scrollContainer);
-
-  // Add event listeners after content is injected
-  document.getElementById('quick-send').addEventListener('click', () => {
-    callback('send');
-  });
-
-  document.getElementById('quick-draft').addEventListener('click', () => {
-    callback('drafts');
-  });
-
 }

@@ -61,9 +61,33 @@ export default function Sidebar(callback) {
   `;
 
   // Add event listeners
-  document.getElementById('homeBtn').addEventListener('click', () => callback('home'));
-  document.getElementById('sendBtn').addEventListener('click', () => callback('send'));
-  document.getElementById('draftsBtn').addEventListener('click', () => callback('drafts'));
-  document.getElementById('templatesBtn').addEventListener('click', () => callback('templates'));
-  document.getElementById('settingsBtn').addEventListener('click', () => callback('settings'));
+  document.getElementById('homeBtn').addEventListener('click', () => {
+      callback('home')
+      window.history.pushState({}, '', '/');
+      window.dispatchEvent(new CustomEvent('popstate'));
+  });
+
+  document.getElementById('sendBtn').addEventListener('click', () => {
+      callback('send')
+      window.history.pushState({}, '', '/send');
+      window.dispatchEvent(new CustomEvent('popstate'));
+  });
+
+  document.getElementById('draftsBtn').addEventListener('click', () => {
+      callback('drafts')
+      window.history.pushState({}, '', '/drafts');
+      window.dispatchEvent(new CustomEvent('popstate'));
+  });
+  
+  document.getElementById('templatesBtn').addEventListener('click', () => {
+      callback('templates')
+      window.history.pushState({}, '', '/templates');
+      window.dispatchEvent(new CustomEvent('popstate'));
+  });
+
+  document.getElementById('settingsBtn').addEventListener('click', () => {
+      callback('settings')
+      window.history.pushState({}, '', '/settings');
+      window.dispatchEvent(new CustomEvent('popstate'));
+  });
 }

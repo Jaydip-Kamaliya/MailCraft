@@ -44,7 +44,6 @@ export default function DraftsPage() {
   // Get references to elements AFTER they have been created by innerHTML
   const draftsList = container.querySelector('#drafts-list');
   const searchInput = container.querySelector('#draft-search');
-  const createDraftBtn = container.querySelector('#create-draft');
 
   // --- Helper Functions ---
 
@@ -54,6 +53,7 @@ export default function DraftsPage() {
     if (drafts.length === 0) {
       draftsList.innerHTML = '';
       emptyState.style.display = 'flex';
+      document.getElementById('create-draft').addEventListener('click', handleCreateDraft);
       return;
     }
     
@@ -81,6 +81,32 @@ export default function DraftsPage() {
     });
   }
 
+  container.addEventListener('click', (e) => {
+    if (e.target.closest('#create-draft')) {
+      console.log('[DEBUG] Create New Draft button clicked');
+      
+      const event = new CustomEvent('changePage', {
+        detail: { 
+          page: 'send-email',
+          params: '?new-draft=true'
+        }
+      });
+      
+      console.log('[DEBUG] Dispatching changePage event:', event.detail);
+      document.dispatchEvent(event);
+    }
+});
+
+  function handleCreateDraft() {
+    const event = new CustomEvent('changePage', {
+      detail: { 
+        page: 'send-email',
+        params: '?new-draft=true'
+      }
+    });
+    document.dispatchEvent(event);
+  }
+
   function formatDate(dateString) {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
@@ -91,7 +117,6 @@ export default function DraftsPage() {
     });
   }
   
-  // This function was defined twice in your original code.
   // We now use this single function for the preview modal.
   function showDraftPreview(draft) {
     const modal = document.createElement('div');
@@ -154,14 +179,6 @@ export default function DraftsPage() {
     renderDrafts(filtered);
   });
 
-  // "Create New Draft" button
-  createDraftBtn?.addEventListener('click', () => {
-    const event = new CustomEvent('changePage', {
-      detail: { page: 'send-email' }
-    });
-    document.dispatchEvent(event);
-  });
-
   // A single, combined listener for preview, edit, and delete actions.
   draftsList.addEventListener('click', async (e) => {
     const draftCard = e.target.closest('.draft-card');
@@ -191,11 +208,13 @@ export default function DraftsPage() {
 
     // Action 2: Edit button clicked
     if (e.target.classList.contains('edit-draft')) {
-      const draftData = encodeURIComponent(JSON.stringify(draft));
+      // Store draft in localStorage
+      localStorage.setItem('currentDraft', JSON.stringify(draft));
+      
       const event = new CustomEvent('changePage', {
         detail: { 
           page: 'send-email',
-          params: `?draft=${draftData}`
+          params: '?edit-draft=true'
         }
       });
       document.dispatchEvent(event);

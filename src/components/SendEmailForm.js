@@ -1,12 +1,19 @@
 import PreviewModal from './PreviewModal.js';
 import ScheduleModal from './ScheduleModal.js';
 
-export default function SendEmailForm() {
+export default function SendEmailForm(query = '') {
+  console.log('[SEND FORM] Initializing with query:', query);
+
+  // Use the passed query instead of window.location.search
+  const urlParams = new URLSearchParams(query);
+  
   const container = document.createElement('div');
   container.className = 'send-email-form';
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const draftData = urlParams.get('draft');
+  const isNewDraft = urlParams.has('new-draft');
+  const isEditDraft = urlParams.has('edit-draft');
+  
+  console.log('[SEND FORM] isNewDraft:', isNewDraft);
 
   const showSetCredsButton = document.createElement('button');
   showSetCredsButton.className = 'btn-primary';
@@ -183,8 +190,7 @@ export default function SendEmailForm() {
             </button>
           `;
           attachmentsList.appendChild(attachmentItem);
-          console.log(file);  // ✅ Optional: show info for debug
-  
+          
           // Add remove functionality
           attachmentItem.querySelector('.remove-attachment').addEventListener('click', () => {
             attachmentItem.remove();
@@ -232,38 +238,62 @@ export default function SendEmailForm() {
     );
   });
 
-  if (draftData) {
-    try {
-      const draft = JSON.parse(draftData);
-      container.querySelector('#sender-email').value = draft.sender || '';
-      container.querySelector('#to').value = draft.to || '';
-      container.querySelector('#cc').value = draft.cc || '';
-      container.querySelector('#bcc').value = draft.bcc || '';
-      container.querySelector('#subject').value = draft.subject || '';
-      container.querySelector('#body').value = draft.body || '';
-      
-      // Load attachments if any
-      if (draft.attachments && draft.attachments.length > 0) {
-        draft.attachments.forEach(file => {
-          const attachmentItem = document.createElement('div');
-          attachmentItem.className = 'attachment-item';
-          attachmentItem.innerHTML = `
-            <span>${file.name}</span>
-            <button type="button" class="btn-icon remove-attachment">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
-              </svg>
-            </button>
-          `;
-          attachmentsList.appendChild(attachmentItem);
-        });
-      }
-    } catch (e) {
-      console.error('Error loading draft:', e);
-    }
+  // Clear form if it's a new draft
+  if (isNewDraft) {
+      container.querySelector('#sender-email').value = '';
+      container.querySelector('#to').value = '';
+      container.querySelector('#cc').value = '';
+      container.querySelector('#bcc').value = '';
+      container.querySelector('#subject').value = '';
+      container.querySelector('#body').value = '';
+      container.querySelector('#attachments-list').innerHTML = '';
   }
 
-  // Add this inside the form after the form fields
+  // Handle edit draft
+  if (isEditDraft) {
+      try {
+          const draft = JSON.parse(localStorage.getItem('currentDraft'));
+          if (draft) {
+              // Fill form fields
+              container.querySelector('#sender-email').value = draft.sender || '';
+              container.querySelector('#to').value = draft.to || '';
+              container.querySelector('#cc').value = draft.cc || '';
+              container.querySelector('#bcc').value = draft.bcc || '';
+              container.querySelector('#subject').value = draft.subject || '';
+              container.querySelector('#body').value = draft.body || '';
+              
+              // Clear attachments and re-add
+              attachmentsList.innerHTML = '';
+              if (draft.attachments && draft.attachments.length > 0) {
+                  draft.attachments.forEach(file => {
+                      const attachmentItem = document.createElement('div');
+                      attachmentItem.className = 'attachment-item';
+                      attachmentItem.innerHTML = `
+                          <span>${file.name}</span>
+                          <button type="button" class="btn-icon remove-attachment">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                                  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                              </svg>
+                          </button>
+                      `;
+                      attachmentsList.appendChild(attachmentItem);
+                      
+                      // Add remove functionality
+                      attachmentItem.querySelector('.remove-attachment').addEventListener('click', () => {
+                          attachmentItem.remove();
+                      });
+                  });
+              }
+              // Clear draft from storage
+              localStorage.removeItem('currentDraft');
+          }
+      } catch (e) {
+          console.error('Error loading draft:', e);
+          showNotification('Error loading draft. Please try again.', true);
+      }
+  }
+
+  // Save draft button
   const saveDraftBtn = container.querySelector('#save-draft');
   saveDraftBtn.addEventListener('click', async () => {
     const sender = container.querySelector('#sender-email').value;
@@ -409,8 +439,11 @@ export default function SendEmailForm() {
 
     if (!sender || !password || !to) {
       showNotification('Please fill all required fields.', true);
-      container.querySelector('.btn-primary').textContent = originalText;
-      container.querySelector('.btn-primary').disabled = false;
+      // Remove loading state immediately
+      if (overlay.parentNode === form) form.removeChild(overlay);
+      sendButton.textContent = originalText;
+      sendButton.classList.remove('loading');
+      sendButton.disabled = false;
       return;
     }
 

@@ -12,6 +12,7 @@ import re
 
 USER_CREDENTIALS_FILE = "backend/user_credentials.json"
 DRAFTS_FILE = "backend/drafts.json"
+TEMPLATES_FILE = "backend/templates.json"
 
 app = Flask(__name__)
 CORS(app)
@@ -162,6 +163,69 @@ def save_draft():
         json.dump(drafts, f)
     
     return jsonify({'status': 'saved', 'id': draft_id})
+
+@app.route('/api/templates', methods=['GET'])
+def get_templates():
+    if os.path.exists(TEMPLATES_FILE):
+        with open(TEMPLATES_FILE, 'r') as f:
+            return jsonify(json.load(f))
+    return jsonify([])
+
+@app.route('/api/templates/<template_id>', methods=['DELETE'])
+def delete_template(template_id):
+    if os.path.exists(TEMPLATES_FILE):
+        with open(TEMPLATES_FILE, 'r') as f:
+            templates = json.load(f)
+        
+        updated_templates = [t for t in templates if t['id'] != template_id]
+        
+        with open(TEMPLATES_FILE, 'w') as f:
+            json.dump(updated_templates, f)
+        
+        return jsonify({'status': 'deleted'})
+    return jsonify({'status': 'error'}), 404
+
+@app.route('/api/save-template', methods=['POST'])
+def save_template():
+    data = request.json
+    if not data:
+        return jsonify({'status': 'error'}), 400
+    
+    # Generate template ID
+    template_id = data.get('id') or str(uuid.uuid4())
+    template = {
+        'id': template_id,
+        'name': data.get('name'),
+        'to': data.get('to'),
+        'cc': data.get('cc'),
+        'bcc': data.get('bcc'),
+        'subject': data.get('subject'),
+        'body': data.get('body'),
+        'createdAt': datetime.now().isoformat()
+    }
+    
+    # Load existing templates
+    templates = []
+    if os.path.exists(TEMPLATES_FILE):
+        with open(TEMPLATES_FILE, 'r') as f:
+            templates = json.load(f)
+    
+    # Update or add new template
+    updated = False
+    for i, t in enumerate(templates):
+        if t['id'] == template_id:
+            templates[i] = template
+            updated = True
+            break
+    
+    if not updated:
+        templates.append(template)
+    
+    # Save back to file
+    with open(TEMPLATES_FILE, 'w') as f:
+        json.dump(templates, f)
+    
+    return jsonify({'status': 'saved', 'id': template_id})
 
 if __name__ == '__main__':
     app.run(port=5000)

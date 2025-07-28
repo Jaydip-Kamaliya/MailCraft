@@ -93,7 +93,7 @@ export default function DraftsPage() {
       });
       
       console.log('[DEBUG] Dispatching changePage event:', event.detail);
-      document.dispatchEvent(event);
+      window.dispatchEvent(event);
     }
 });
 
@@ -104,7 +104,7 @@ export default function DraftsPage() {
         params: '?new-draft=true'
       }
     });
-    document.dispatchEvent(event);
+    window.dispatchEvent(event);
   }
 
   function formatDate(dateString) {
@@ -217,7 +217,7 @@ export default function DraftsPage() {
           params: '?edit-draft=true'
         }
       });
-      document.dispatchEvent(event);
+      window.dispatchEvent(event);
       return;
     }
     

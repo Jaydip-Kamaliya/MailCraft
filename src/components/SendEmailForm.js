@@ -6,6 +6,7 @@ export default function SendEmailForm(query = '') {
 
   // Use the passed query instead of window.location.search
   const urlParams = new URLSearchParams(query);
+  const useTemplate = urlParams.has('use-template');
   
   const container = document.createElement('div');
   container.className = 'send-email-form';
@@ -291,6 +292,18 @@ export default function SendEmailForm(query = '') {
           console.error('Error loading draft:', e);
           showNotification('Error loading draft. Please try again.', true);
       }
+  }
+
+  if (useTemplate) {
+    const template = JSON.parse(localStorage.getItem('emailTemplate'));
+    if (template) {
+      container.querySelector('#to').value = template.to || '';
+      container.querySelector('#cc').value = template.cc || '';
+      container.querySelector('#bcc').value = template.bcc || '';
+      container.querySelector('#subject').value = template.subject || '';
+      container.querySelector('#body').value = template.body || '';
+      localStorage.removeItem('emailTemplate');
+    }
   }
 
   // Save draft button

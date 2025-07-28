@@ -19,106 +19,8 @@ export default function TemplatesPage() {
       </button>
     </div>
     
-    <div class="templates-grid">
-      <div class="template-card">
-        <div class="template-preview">
-          <div class="preview-header">
-            <div class="preview-sender">Your Company</div>
-            <div class="preview-subject">Welcome to Our Service!</div>
-          </div>
-          <div class="preview-body">
-            Hi [Name], We're excited to have you on board...
-          </div>
-        </div>
-        <div class="template-name">Welcome Email</div>
-        <div class="template-actions">
-          <button class="btn-icon" title="Use Template">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/>
-            </svg>
-          </button>
-          <button class="btn-icon" title="Edit">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      
-      <div class="template-card">
-        <div class="template-preview">
-          <div class="preview-header">
-            <div class="preview-sender">Your Company</div>
-            <div class="preview-subject">Monthly Newsletter</div>
-          </div>
-          <div class="preview-body">
-            Hello [Name], Check out what's new this month...
-          </div>
-        </div>
-        <div class="template-name">Newsletter</div>
-        <div class="template-actions">
-          <button class="btn-icon" title="Use Template">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/>
-            </svg>
-          </button>
-          <button class="btn-icon" title="Edit">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      
-      <div class="template-card">
-        <div class="template-preview">
-          <div class="preview-header">
-            <div class="preview-sender">Your Company</div>
-            <div class="preview-subject">Password Reset Request</div>
-          </div>
-          <div class="preview-body">
-            Hi [Name], We received a request to reset your password...
-          </div>
-        </div>
-        <div class="template-name">Password Reset</div>
-        <div class="template-actions">
-          <button class="btn-icon" title="Use Template">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/>
-            </svg>
-          </button>
-          <button class="btn-icon" title="Edit">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      
-      <div class="template-card">
-        <div class="template-preview">
-          <div class="preview-header">
-            <div class="preview-sender">Your Company</div>
-            <div class="preview-subject">Order Confirmation</div>
-          </div>
-          <div class="preview-body">
-            Thank you for your order, [Name]! Your order # [OrderNumber] is confirmed...
-          </div>
-        </div>
-        <div class="template-name">Order Confirmation</div>
-        <div class="template-actions">
-          <button class="btn-icon" title="Use Template">
-            <svg viewBox="0 0 24 24">
-              <path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/>
-            </svg>
-          </button>
-          <button class="btn-icon" title="Edit">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
+    <div class="templates-grid" id="templates-grid">
+      <!-- Templates will be loaded here -->
     </div>
     
     <div class="empty-state" id="empty-templates" style="display: none;">
@@ -134,12 +36,252 @@ export default function TemplatesPage() {
   scrollContainer.appendChild(container);
   content.appendChild(scrollContainer);
 
-  // Add event listeners after content is injected
-  document.getElementById('quick-send').addEventListener('click', () => {
-    callback('send');
+  const templatesGrid = container.querySelector('#templates-grid');
+  const emptyState = container.querySelector('#empty-templates');
+
+  // Function to show notifications
+  function showNotification(message, isError = false) {
+    const existingNotif = document.querySelector('.global-notification');
+    if (existingNotif) existingNotif.remove();
+    
+    const notification = document.createElement('div');
+    notification.className = `global-notification ${isError ? 'error' : 'success'}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 5000);
+  }
+
+  // Load templates from server
+  function loadTemplates() {
+    fetch('http://localhost:5000/api/templates')
+      .then(res => res.json())
+      .then(templates => {
+        if (templates.length === 0) {
+          emptyState.style.display = 'flex';
+          templatesGrid.innerHTML = '';
+          return;
+        }
+        
+        emptyState.style.display = 'none';
+        templatesGrid.innerHTML = '';
+        
+        templates.forEach(template => {
+          const templateCard = document.createElement('div');
+          templateCard.className = 'template-card';
+          templateCard.innerHTML = `
+            <div class="template-preview">
+              <div class="preview-header">
+                <div class="preview-sender">Template</div>
+                <div class="preview-subject">${template.subject || 'No subject'}</div>
+              </div>
+              <div class="preview-body">
+                ${template.body ? template.body.substring(0, 100) + (template.body.length > 100 ? '...' : '') : 'No content'}
+              </div>
+            </div>
+            <div class="template-name">${template.name || 'Unnamed Template'}</div>
+            <div class="template-actions">
+              <button class="btn-icon use-template" title="Use Template" data-id="${template.id}">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/>
+                </svg>
+              </button>
+              <button class="btn-icon edit-template" title="Edit" data-id="${template.id}">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                </svg>
+              </button>
+              <button class="btn-icon delete-template" title="Delete" data-id="${template.id}">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                </svg>
+              </button>
+            </div>
+          `;
+          templatesGrid.appendChild(templateCard);
+        });
+      })
+      .catch(err => {
+        console.error('Error loading templates:', err);
+        showNotification('Failed to load templates', true);
+      });
+  }
+
+  // Handle template actions
+  templatesGrid.addEventListener('click', (e) => {
+    if (e.target.closest('.use-template')) {
+      const templateId = e.target.closest('.use-template').dataset.id;
+      useTemplate(templateId);
+    }
+    else if (e.target.closest('.edit-template')) {
+      const templateId = e.target.closest('.edit-template').dataset.id;
+      editTemplate(templateId);
+    }
+    else if (e.target.closest('.delete-template')) {
+      const templateId = e.target.closest('.delete-template').dataset.id;
+      deleteTemplate(templateId);
+    }
   });
 
-  document.getElementById('quick-draft').addEventListener('click', () => {
-    callback('drafts');
+  // Use template - open email form with template content
+  function useTemplate(templateId) {
+    fetch(`http://localhost:5000/api/templates`)
+      .then(res => res.json())
+      .then(templates => {
+        const template = templates.find(t => t.id === templateId);
+        if (template) {
+          // Save template to localStorage to prefill email form
+          localStorage.setItem('emailTemplate', JSON.stringify(template));
+          
+          // Navigate to send email page
+          window.dispatchEvent(new CustomEvent('changePage', {
+            detail: {
+              page: 'send',
+              params: '?use-template'
+            }
+          }));
+        }
+      });
+  }
+
+  // Edit template - open template editor
+  function editTemplate(templateId) {
+    fetch(`http://localhost:5000/api/templates`)
+      .then(res => res.json())
+      .then(templates => {
+        const template = templates.find(t => t.id === templateId);
+        if (template) {
+          openTemplateEditor(template);
+        }
+      });
+  }
+
+  // Delete template
+  function deleteTemplate(templateId) {
+    if (confirm('Are you sure you want to delete this template?')) {
+      fetch(`http://localhost:5000/api/templates/${templateId}`, {
+        method: 'DELETE'
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === 'deleted') {
+          showNotification('Template deleted successfully!');
+          loadTemplates();
+        } else {
+          showNotification('Failed to delete template', true);
+        }
+      })
+      .catch(err => {
+        console.error('Error deleting template:', err);
+        showNotification('Error deleting template', true);
+      });
+    }
+  }
+
+  // Open template editor modal
+  function openTemplateEditor(template = null) {
+    const editor = document.createElement('div');
+    editor.className = 'template-editor-modal';
+    editor.innerHTML = `
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>${template ? 'Edit Template' : 'New Template'}</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Template Name</label>
+            <input type="text" id="template-name" value="${template?.name || ''}">
+          </div>
+          <div class="form-group">
+            <label>To (optional)</label>
+            <input type="text" id="template-to" value="${template?.to || ''}">
+          </div>
+          <div class="form-group">
+            <label>CC (optional)</label>
+            <input type="text" id="template-cc" value="${template?.cc || ''}">
+          </div>
+          <div class="form-group">
+            <label>BCC (optional)</label>
+            <input type="text" id="template-bcc" value="${template?.bcc || ''}">
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="template-subject" value="${template?.subject || ''}">
+          </div>
+          <div class="form-group">
+            <label>Body</label>
+            <textarea id="template-body" rows="8">${template?.body || ''}</textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn-outline" id="cancel-template">Cancel</button>
+            <button class="btn-primary" id="save-template">Save Template</button>
+          </div>
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(editor);
+    
+    // Add event listeners
+    editor.querySelector('.close-modal').addEventListener('click', () => {
+      editor.remove();
+    });
+    
+    editor.querySelector('#cancel-template').addEventListener('click', () => {
+      editor.remove();
+    });
+    
+    editor.querySelector('#save-template').addEventListener('click', () => {
+      saveTemplate({
+        id: template?.id,
+        name: editor.querySelector('#template-name').value,
+        to: editor.querySelector('#template-to').value,
+        cc: editor.querySelector('#template-cc').value,
+        bcc: editor.querySelector('#template-bcc').value,
+        subject: editor.querySelector('#template-subject').value,
+        body: editor.querySelector('#template-body').value
+      });
+      editor.remove();
+    });
+  }
+
+  // Save template to server
+  function saveTemplate(templateData) {
+    fetch('http://localhost:5000/api/save-template', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(templateData)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'saved') {
+        showNotification('Template saved successfully!');
+        loadTemplates();
+      } else {
+        showNotification('Failed to save template', true);
+      }
+    })
+    .catch(err => {
+      console.error('Error saving template:', err);
+      showNotification('Error saving template', true);
+    });
+  }
+
+  // New Template button
+  container.querySelector('#new-template').addEventListener('click', () => {
+    openTemplateEditor();
   });
+
+  // Create First Template button
+  emptyState.querySelector('#create-first-template')?.addEventListener('click', () => {
+    openTemplateEditor();
+  });
+
+  // Initial load
+  loadTemplates();
 }

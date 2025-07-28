@@ -166,9 +166,12 @@ def save_draft():
 
 @app.route('/api/templates', methods=['GET'])
 def get_templates():
-    if os.path.exists(TEMPLATES_FILE):
-        with open(TEMPLATES_FILE, 'r') as f:
-            return jsonify(json.load(f))
+    if os.path.exists(TEMPLATES_FILE) and os.path.getsize(TEMPLATES_FILE) > 0:
+        try:
+            with open(TEMPLATES_FILE, 'r') as f:
+                return jsonify(json.load(f))
+        except json.JSONDecodeError:
+            return jsonify([])
     return jsonify([])
 
 @app.route('/api/templates/<template_id>', methods=['DELETE'])
@@ -191,6 +194,21 @@ def save_template():
     if not data:
         return jsonify({'status': 'error'}), 400
     
+    # Ensure templates directory exists
+    templates_dir = Path('backend')
+    templates_dir.mkdir(exist_ok=True)
+    
+    # Initialize templates list
+    templates = []
+    
+    # Load existing templates if file exists and is valid
+    if os.path.exists(TEMPLATES_FILE) and os.path.getsize(TEMPLATES_FILE) > 0:
+        try:
+            with open(TEMPLATES_FILE, 'r') as f:
+                templates = json.load(f)
+        except json.JSONDecodeError:
+            pass
+    
     # Generate template ID
     template_id = data.get('id') or str(uuid.uuid4())
     template = {
@@ -204,12 +222,6 @@ def save_template():
         'createdAt': datetime.now().isoformat()
     }
     
-    # Load existing templates
-    templates = []
-    if os.path.exists(TEMPLATES_FILE):
-        with open(TEMPLATES_FILE, 'r') as f:
-            templates = json.load(f)
-    
     # Update or add new template
     updated = False
     for i, t in enumerate(templates):
@@ -222,10 +234,12 @@ def save_template():
         templates.append(template)
     
     # Save back to file
-    with open(TEMPLATES_FILE, 'w') as f:
-        json.dump(templates, f)
-    
-    return jsonify({'status': 'saved', 'id': template_id})
+    try:
+        with open(TEMPLATES_FILE, 'w') as f:
+            json.dump(templates, f, indent=2)
+        return jsonify({'status': 'saved', 'id': template_id})
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
 
 if __name__ == '__main__':
     app.run(port=5000)

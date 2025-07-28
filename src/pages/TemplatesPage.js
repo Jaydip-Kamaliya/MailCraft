@@ -59,7 +59,10 @@ export default function TemplatesPage() {
   // Load templates from server
   function loadTemplates() {
     fetch('http://localhost:5000/api/templates')
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error('Server error');
+        return res.json();
+      })
       .then(templates => {
         if (templates.length === 0) {
           emptyState.style.display = 'flex';
@@ -86,19 +89,13 @@ export default function TemplatesPage() {
             <div class="template-name">${template.name || 'Unnamed Template'}</div>
             <div class="template-actions">
               <button class="btn-icon use-template" title="Use Template" data-id="${template.id}">
-                <svg viewBox="0 0 24 24">
-                  <path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg>
               </button>
               <button class="btn-icon edit-template" title="Edit" data-id="${template.id}">
-                <svg viewBox="0 0 24 24">
-                  <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
               </button>
               <button class="btn-icon delete-template" title="Delete" data-id="${template.id}">
-                <svg viewBox="0 0 24 24">
-                  <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
               </button>
             </div>
           `;
@@ -108,6 +105,8 @@ export default function TemplatesPage() {
       .catch(err => {
         console.error('Error loading templates:', err);
         showNotification('Failed to load templates', true);
+        emptyState.style.display = 'flex';
+        templatesGrid.innerHTML = '';
       });
   }
 

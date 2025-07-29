@@ -1,13 +1,1 @@
-[
-  {
-    "id": "4e907fbf-c9d4-4b6e-8b7c-ff8b81b45bb0",
-    "name": "For Job",
-    "to": "gautambaraiya572@gmail.com",
-    "cc": "",
-    "bcc": "",
-    "subject": "Trial - 1",
-    "body": "Hi !! This is MailCraft !!",
-    "createdAt": "2025-07-29T13:25:59.492631",
-    "updatedAt": "2025-07-29T13:25:59.492644"
-  }
-]
+[{"id": "4e907fbf-c9d4-4b6e-8b7c-ff8b81b45bb0", "name": "For Job", "to": "gautambaraiya572@gmail.com", "cc": "", "bcc": "", "subject": "Trial - 1", "body": "Hi !! This is MailCraft !!", "createdAt": "2025-07-29T14:46:01.292074", "updatedAt": "2025-07-29T14:46:01.292114"}]

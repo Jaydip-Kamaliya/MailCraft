@@ -833,7 +833,7 @@
 .template-actions {
   display: flex;
   justify-content: space-between;
-  padding: 0 15px 15px;
+  align-items: center;
 }
 
 .template-actions .btn-primary {
@@ -842,9 +842,9 @@
   gap: 6px;
 }
 
-.template-actions .secondary-actions {
+.secondary-actions {
   display: flex;
-  gap: 5px;
+  gap: 8px;
 }
 
 .settings-tabs {
@@ -1048,7 +1048,6 @@ input:checked + .slider:before {
   line-height: 1.6;
 }
 
-/* ===== BUTTON STYLES ===== */
 .btn-primary {
   background: #007bff;
   color: white;
@@ -1101,7 +1100,6 @@ input:checked + .slider:before {
   border-color: #e53e3e;
 }
 
-/* ===== FORM GROUP STYLES ===== */
 .form-group {
   margin-bottom: 20px;
 }
@@ -1154,7 +1152,6 @@ input:checked + .slider:before {
   font-size: 24px;
 }
 
-/* ===== ANIMATIONS ===== */
 .fade-in {
   animation: fadeIn 0.3s ease forwards;
 }
@@ -1398,6 +1395,22 @@ input:checked + .slider:before {
   margin-top: 10px;
 }
 
+@media (max-width: 768px) {
+  .template-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .template-actions .btn-outline {
+    margin-right: 0;
+    width: 100%;
+  }
+  
+  .secondary-actions {
+    align-self: flex-end;
+  }
+}
+
 .template-editor-modal {
   position: fixed;
   top: 0;
@@ -1412,11 +1425,27 @@ input:checked + .slider:before {
   backdrop-filter: blur(3px);
 }
 
+.template-editor-modal .recipient-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.template-editor-modal textarea {
+  min-height: 300px;
+  font-family: monospace;
+  line-height: 1.5;
+}
+
+.template-editor-modal .hint {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 5px;
+}
+
 .template-editor-modal .modal-content {
   background: white;
   border-radius: 16px;
   width: 90%;
-  max-width: 700px;
+  max-width: 800px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
@@ -1433,10 +1462,24 @@ input:checked + .slider:before {
   transform: scale(1.1);
 }
 
-.template-actions .edit-template {
+.template-actions .btn-outline {
+  margin-right: auto;
+}
+
+.btn-icon.edit-template,
+.btn-icon.delete-template {
+  background: #f8fafc;
+  border-radius: 6px;
+  padding: 8px;
+  transition: all 0.2s;
+}
+
+.btn-icon.edit-template:hover {
+  background: #e6f0ff;
   color: #007bff;
 }
 
-.template-actions .delete-template {
+.btn-icon.delete-template:hover {
+  background: #fff5f5;
   color: #e53e3e;
 }

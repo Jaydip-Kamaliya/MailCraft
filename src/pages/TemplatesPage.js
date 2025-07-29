@@ -88,15 +88,18 @@ export default function TemplatesPage() {
             </div>
             <div class="template-name">${template.name || 'Unnamed Template'}</div>
             <div class="template-actions">
-              <button class="btn-icon use-template" title="Use Template" data-id="${template.id}">
+              <button class="btn-primary use-template" title="Use Template" data-id="${template.id}">
                 <svg viewBox="0 0 24 24"><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg>
+                Use
               </button>
-              <button class="btn-icon edit-template" title="Edit" data-id="${template.id}">
-                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-              </button>
-              <button class="btn-icon delete-template" title="Delete" data-id="${template.id}">
-                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-              </button>
+              <div class="secondary-actions">
+                <button class="btn-icon edit-template" title="Edit" data-id="${template.id}">
+                  <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                </button>
+                <button class="btn-icon delete-template" title="Delete" data-id="${template.id}">
+                  <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                </button>
+              </div>
             </div>
           `;
           templatesGrid.appendChild(templateCard);
@@ -194,28 +197,39 @@ export default function TemplatesPage() {
         <div class="modal-body">
           <div class="form-group">
             <label>Template Name</label>
-            <input type="text" id="template-name" value="${template?.name || ''}">
+            <input type="text" id="template-name" value="${template?.name || ''}" placeholder="Enter template name">
           </div>
+          
           <div class="form-group">
-            <label>To (optional)</label>
-            <input type="text" id="template-to" value="${template?.to || ''}">
+            <label>Recipients (optional)</label>
+            <div class="recipient-grid">
+              <div class="form-group">
+                <label>To</label>
+                <input type="text" id="template-to" value="${template?.to || ''}" placeholder="recipient@example.com">
+              </div>
+              <div class="form-group">
+                <label>CC</label>
+                <input type="text" id="template-cc" value="${template?.cc || ''}" placeholder="cc@example.com">
+              </div>
+              <div class="form-group">
+                <label>BCC</label>
+                <input type="text" id="template-bcc" value="${template?.bcc || ''}" placeholder="bcc@example.com">
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label>CC (optional)</label>
-            <input type="text" id="template-cc" value="${template?.cc || ''}">
-          </div>
-          <div class="form-group">
-            <label>BCC (optional)</label>
-            <input type="text" id="template-bcc" value="${template?.bcc || ''}">
-          </div>
+          
           <div class="form-group">
             <label>Subject</label>
-            <input type="text" id="template-subject" value="${template?.subject || ''}">
+            <input type="text" id="template-subject" value="${template?.subject || ''}" placeholder="Email subject">
           </div>
+          
           <div class="form-group">
             <label>Body</label>
-            <textarea id="template-body" rows="8">${template?.body || ''}</textarea>
+            <textarea id="template-body" placeholder="Write your email content here..." rows="12">${template?.body || ''}</textarea>
+            <div class="hint">Use [Name] for personalization</div>
           </div>
+        </div>
+        <div class="modal-footer">
           <div class="form-actions">
             <button class="btn-outline" id="cancel-template">Cancel</button>
             <button class="btn-primary" id="save-template">Save Template</button>

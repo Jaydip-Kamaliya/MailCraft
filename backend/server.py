@@ -201,7 +201,7 @@ def save_template():
     # Initialize templates list
     templates = []
     
-    # Load existing templates if file exists and is valid
+    # Load existing templates
     if os.path.exists(TEMPLATES_FILE) and os.path.getsize(TEMPLATES_FILE) > 0:
         try:
             with open(TEMPLATES_FILE, 'r') as f:
@@ -211,15 +211,20 @@ def save_template():
     
     # Generate template ID
     template_id = data.get('id') or str(uuid.uuid4())
+    
+    # Create template with default name if missing
+    name = data.get('name') or f"Template {len(templates) + 1}"
+    
     template = {
         'id': template_id,
-        'name': data.get('name'),
-        'to': data.get('to'),
-        'cc': data.get('cc'),
-        'bcc': data.get('bcc'),
-        'subject': data.get('subject'),
-        'body': data.get('body'),
-        'createdAt': datetime.now().isoformat()
+        'name': name,
+        'to': data.get('to') or '',
+        'cc': data.get('cc') or '',
+        'bcc': data.get('bcc') or '',
+        'subject': data.get('subject') or '',
+        'body': data.get('body') or '',
+        'createdAt': datetime.now().isoformat(),
+        'updatedAt': datetime.now().isoformat()
     }
     
     # Update or add new template

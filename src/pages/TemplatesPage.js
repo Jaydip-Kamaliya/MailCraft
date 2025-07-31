@@ -76,23 +76,31 @@ export default function TemplatesPage() {
         templates.forEach(template => {
           const templateCard = document.createElement('div');
           templateCard.className = 'template-card';
+          templateCard.dataset.id = template.id;
+          
+          // Clean template body preview from HTML tags
+          const cleanBody = template.body 
+            ? template.body.replace(/<[^>]*>/g, '')
+            : 'No content';
+            
           templateCard.innerHTML = `
-            <div class="template-preview">
-              <div class="preview-header">
-                <div class="preview-sender">Template</div>
-                <div class="preview-subject">${template.subject || 'No subject'}</div>
+            <div class="template-card-header">
+              <div class="template-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z"/>
+                </svg>
               </div>
-              <div class="preview-body">
-                ${template.body ? template.body.substring(0, 100) + (template.body.length > 100 ? '...' : '') : 'No content'}
+              <h3 class="template-title">${template.name || 'Unnamed Template'}</h3>
+            </div>
+            <div class="template-card-body">
+              <div class="template-subject">${template.subject || 'No subject'}</div>
+              <div class="template-preview">
+                ${cleanBody.substring(0, 150) + (cleanBody.length > 150 ? '...' : '')}
               </div>
             </div>
-            <div class="template-name">${template.name || 'Unnamed Template'}</div>
-            <div class="template-actions">
-              <div class="secondary-actions">
-                <button class="btn-action preview-template" data-id="${template.id}">Preview</button>
-                <button class="btn-action edit-template" data-id="${template.id}">Edit</button>
-                <button class="btn-action delete-template" data-id="${template.id}">Delete</button>
-              </div>
+            <div class="template-card-footer">
+              <button class="btn-action edit-template" data-id="${template.id}">Edit</button>
+              <button class="btn-action delete-template" data-id="${template.id}">Delete</button>
             </div>
           `;
           templatesGrid.appendChild(templateCard);
@@ -108,12 +116,12 @@ export default function TemplatesPage() {
 
   // Handle template actions
   templatesGrid.addEventListener('click', (e) => {
-    const previewBtn = e.target.closest('.preview-template');
+    const templateCard = e.target.closest('.template-card');
     const editBtn = e.target.closest('.edit-template');
     const deleteBtn = e.target.closest('.delete-template');
     
-    if (previewBtn) {
-      const templateId = previewBtn.dataset.id;
+    if (templateCard && !editBtn && !deleteBtn) {
+      const templateId = templateCard.dataset.id;
       fetch(`http://localhost:5000/api/templates`)
         .then(res => res.json())
         .then(templates => {

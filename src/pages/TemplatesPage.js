@@ -88,16 +88,21 @@ export default function TemplatesPage() {
             </div>
             <div class="template-name">${template.name || 'Unnamed Template'}</div>
             <div class="template-actions">
-            <button class="btn-outline preview-template" title="Preview" data-id="${template.id}">
-              <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-              Preview
-            </button>
               <div class="secondary-actions">
+                <button class="btn-icon preview-template" title="Preview" data-id="${template.id}">
+                  <svg viewBox="0 0 24 24" fill="#4b5563">
+                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                  </svg>
+                </button>
                 <button class="btn-icon edit-template" title="Edit" data-id="${template.id}">
-                  <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="#4b5563">
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                  </svg>
                 </button>
                 <button class="btn-icon delete-template" title="Delete" data-id="${template.id}">
-                  <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="#4b5563">
+                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                  </svg>
                 </button>
               </div>
             </div>
@@ -115,8 +120,12 @@ export default function TemplatesPage() {
 
   // Handle template actions
   templatesGrid.addEventListener('click', (e) => {
-    if (e.target.closest('.preview-template')) {
-      const templateId = e.target.closest('.preview-template').dataset.id;
+    const previewBtn = e.target.closest('.preview-template');
+    const editBtn = e.target.closest('.edit-template');
+    const deleteBtn = e.target.closest('.delete-template');
+    
+    if (previewBtn) {
+      const templateId = previewBtn.dataset.id;
       fetch(`http://localhost:5000/api/templates`)
         .then(res => res.json())
         .then(templates => {
@@ -124,50 +133,43 @@ export default function TemplatesPage() {
           if (template) previewTemplate(template);
         });
     }
-    else if (e.target.closest('.edit-template')) {
-      const templateId = e.target.closest('.edit-template').dataset.id;
+    else if (editBtn) {
+      const templateId = editBtn.dataset.id;
       editTemplate(templateId);
     }
-    else if (e.target.closest('.delete-template')) {
-      const templateId = e.target.closest('.delete-template').dataset.id;
+    else if (deleteBtn) {
+      const templateId = deleteBtn.dataset.id;
       deleteTemplate(templateId);
     }
   });
 
   function previewTemplate(template) {
     const previewModal = document.createElement('div');
-    previewModal.className = 'draft-preview-modal';
+    previewModal.className = 'template-preview-modal';
     previewModal.innerHTML = `
       <div class="modal-content">
         <div class="modal-header">
-          <h3>Template Preview: ${template.name || 'Unnamed Template'}</h3>
+          <h3>${template.name || 'Template Preview'}</h3>
           <button class="close-modal">&times;</button>
         </div>
         <div class="modal-body">
-          <div class="draft-body">
-            <p><strong>To:</strong> ${template.to || 'Not specified'}</p>
-            ${template.cc ? `<p><strong>CC:</strong> ${template.cc}</p>` : ''}
-            ${template.bcc ? `<p><strong>BCC:</strong> ${template.bcc}</p>` : ''}
-            <p><strong>Subject:</strong> ${template.subject || 'No subject'}</p>
-            <hr>
-            <div>${template.body || 'No content'}</div>
+          <div class="email-header">
+            <div><strong>To:</strong> ${template.to || 'Not specified'}</div>
+            ${template.cc ? `<div><strong>CC:</strong> ${template.cc}</div>` : ''}
+            ${template.bcc ? `<div><strong>BCC:</strong> ${template.bcc}</div>` : ''}
+            <div><strong>Subject:</strong> ${template.subject || 'No subject'}</div>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button class="btn-primary use-template" data-id="${template.id}">Use Template</button>
-          <button class="btn-outline close-preview">Close</button>
+          <div class="email-content">
+            ${template.body || '<em>No content</em>'}
+          </div>
         </div>
       </div>
     `;
     
     document.body.appendChild(previewModal);
     
-    // Event listeners
-    previewModal.querySelector('.close-modal').addEventListener('click', () => previewModal.remove());
-    previewModal.querySelector('.close-preview').addEventListener('click', () => previewModal.remove());
-    previewModal.querySelector('.use-template').addEventListener('click', () => {
-      localStorage.setItem('emailTemplate', JSON.stringify(template));
-      window.dispatchEvent(new CustomEvent('changePage', {detail: {page: 'send'}}));
+    // Add close functionality
+    previewModal.querySelector('.close-modal').addEventListener('click', () => {
       previewModal.remove();
     });
   }

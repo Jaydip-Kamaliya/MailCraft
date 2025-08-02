@@ -487,8 +487,6 @@ export default function SendEmailForm(query = '') {
         }
         
         // Reset form by clearing fields
-        container.querySelector('#sender-email').value = '';
-        container.querySelector('#app-password').value = '';
         container.querySelector('#to').value = '';
         container.querySelector('#cc').value = '';
         container.querySelector('#bcc').value = '';

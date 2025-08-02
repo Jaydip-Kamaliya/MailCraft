@@ -143,7 +143,16 @@ export default function TemplatesPage() {
     }
   });
 
+    // Helper function to close all modals
+    function closeAllModals() {
+      document.querySelectorAll('.template-preview-modal, .template-editor-modal').forEach(modal => {
+        modal.remove();
+      });
+    }
+
   function previewTemplate(template) {
+    closeAllModals();  // Clean up any existing modals
+
     const previewModal = document.createElement('div');
     previewModal.className = 'template-preview-modal';
     previewModal.innerHTML = `
@@ -174,27 +183,6 @@ export default function TemplatesPage() {
     });
   }
 
-  // Use template - open email form with template content
-  function useTemplate(templateId) {
-    fetch(`http://localhost:5000/api/templates`)
-      .then(res => res.json())
-      .then(templates => {
-        const template = templates.find(t => t.id === templateId);
-        if (template) {
-          // Save template to localStorage to prefill email form
-          localStorage.setItem('emailTemplate', JSON.stringify(template));
-          
-          // Navigate to send email page
-          window.dispatchEvent(new CustomEvent('changePage', {
-            detail: {
-              page: 'send',
-              params: '?use-template'
-            }
-          }));
-        }
-      });
-  }
-
   // Edit template - open template editor
   function editTemplate(templateId) {
     fetch(`http://localhost:5000/api/templates`)
@@ -207,9 +195,46 @@ export default function TemplatesPage() {
       });
   }
 
+  // Create custom confirmation modal
+  function showConfirmation(message, callback) {
+    const confirmModal = document.createElement('div');
+    confirmModal.className = 'template-preview-modal';
+    confirmModal.innerHTML = `
+      <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-header">
+          <h3>Confirm</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>${message}</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-outline" id="cancel-confirm">Cancel</button>
+          <button class="btn-primary" id="confirm-action">Confirm</button>
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(confirmModal);
+    
+    // Add event listeners
+    confirmModal.querySelector('.close-modal').addEventListener('click', () => {
+      confirmModal.remove();
+    });
+    
+    confirmModal.querySelector('#cancel-confirm').addEventListener('click', () => {
+      confirmModal.remove();
+    });
+    
+    confirmModal.querySelector('#confirm-action').addEventListener('click', () => {
+      confirmModal.remove();
+      callback();
+    });
+  }
+
   // Delete template
   function deleteTemplate(templateId) {
-    if (confirm('Are you sure you want to delete this template?')) {
+    showConfirmation('Are you sure you want to delete this template?', () => {
       fetch(`http://localhost:5000/api/templates/${templateId}`, {
         method: 'DELETE'
       })
@@ -226,11 +251,13 @@ export default function TemplatesPage() {
         console.error('Error deleting template:', err);
         showNotification('Error deleting template', true);
       });
-    }
+    });
   }
 
   // Open template editor modal
   function openTemplateEditor(template = null) {
+    closeAllModals();  // Clean up any existing modals
+
     const editor = document.createElement('div');
     editor.className = 'template-editor-modal';
     editor.innerHTML = `

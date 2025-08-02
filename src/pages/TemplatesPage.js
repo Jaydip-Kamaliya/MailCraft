@@ -78,10 +78,14 @@ export default function TemplatesPage() {
           templateCard.className = 'template-card';
           templateCard.dataset.id = template.id;
           
-          // Clean template body preview from HTML tags
-          const cleanBody = template.body 
-            ? template.body.replace(/<[^>]*>/g, '')
-            : 'No content';
+          // Clean template body preview from HTML tags while preserving line breaks
+          let cleanBody = template.body || 'No content';
+          cleanBody = cleanBody
+            .replace(/<br\s*\/?>/gi, '\n') // Convert <br> to new lines
+            .replace(/<\/p>/gi, '\n')      // Convert paragraph ends to new lines
+            .replace(/<[^>]*>/g, '')        // Remove all other HTML tags
+            .replace(/&nbsp;/g, ' ')        // Convert non-breaking spaces
+            .trim();
             
           templateCard.innerHTML = `
             <div class="template-card-header">

@@ -47,6 +47,23 @@ export default function DraftsPage() {
 
   // --- Helper Functions ---
 
+  // Function to show notifications
+  function showNotification(message, isError = false) {
+    const existingNotif = document.querySelector('.global-notification');
+    if (existingNotif) existingNotif.remove();
+    
+    const notification = document.createElement('div');
+    notification.className = `global-notification ${isError ? 'error' : 'success'}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 5000);
+  }
+
   function renderDrafts(drafts) {
     const emptyState = container.querySelector('#empty-drafts');
     
@@ -149,6 +166,13 @@ export default function DraftsPage() {
     modal.querySelector('.close-modal').addEventListener('click', () => {
       modal.remove();
     });
+
+    // Close when clicking outside modal
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.remove();
+      }
+    });
   }
 
   async function fetchDrafts() {
@@ -161,8 +185,7 @@ export default function DraftsPage() {
       renderDrafts(drafts);
     } catch (error) {
       console.error('Error fetching drafts:', error);
-      // I've commented this out as the showNotification function was not provided.
-      // showNotification('Failed to load drafts', true); 
+      showNotification('Failed to load drafts', true); 
       renderDrafts([]);
     }
   }
@@ -198,10 +221,10 @@ export default function DraftsPage() {
         
         allDrafts = allDrafts.filter(d => d.id !== draftId);
         renderDrafts(allDrafts);
-        // showNotification('Draft deleted successfully');
+        showNotification('Draft deleted successfully');
       } catch (error) {
         console.error('Error deleting draft:', error);
-        // showNotification('Failed to delete draft', true);
+        showNotification('Failed to delete draft', true);
       }
       return;
     }

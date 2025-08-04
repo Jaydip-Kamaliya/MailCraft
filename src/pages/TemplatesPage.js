@@ -181,6 +181,13 @@ export default function TemplatesPage() {
     previewModal.querySelector('.close-modal').addEventListener('click', () => {
       previewModal.remove();
     });
+
+    // Close when clicking outside modal
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) {
+        previewModal.remove();
+      }
+    });
   }
 
   // Edit template - open template editor
@@ -319,6 +326,13 @@ export default function TemplatesPage() {
     
     editor.querySelector('#cancel-template').addEventListener('click', () => {
       editor.remove();
+    });
+
+    // Close when clicking outside modal
+    editor.addEventListener('click', (e) => {
+      if (e.target === editor) {
+        editor.remove();
+      }
     });
     
     editor.querySelector('#save-template').addEventListener('click', () => {

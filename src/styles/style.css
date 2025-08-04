@@ -651,7 +651,6 @@
   font-size: 13px;
 }
 
-/* ===== DRAFTS PAGE STYLES ===== */
 .drafts-header {
   display: flex;
   justify-content: space-between;
@@ -1712,10 +1711,18 @@ input:checked + .slider:before {
   padding: 15px;
   border-bottom: 1px solid #eee;
   transition: all 0.2s;
+  border: 1px solid white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
 }
 
 .template-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   background: #f9f9f9;
+  border-color: #007bff;
 }
 
 .template-info {

@@ -350,8 +350,146 @@ export default function SendEmailForm(query = '') {
 
   // Templates button
   templatesBtn.addEventListener('click', () => {
-    showNotification('Template functionality will be implemented soon!', true);
+    fetch('http://localhost:5000/api/templates')
+      .then(res => res.json())
+      .then(templates => {
+        if (templates.length > 0) {
+          TemplatesModal(templates, (selectedTemplate) => {
+            // Fill form with template data
+            container.querySelector('#to').value = selectedTemplate.to || '';
+            container.querySelector('#cc').value = selectedTemplate.cc || '';
+            container.querySelector('#bcc').value = selectedTemplate.bcc || '';
+            container.querySelector('#subject').value = selectedTemplate.subject || '';
+            container.querySelector('#body').value = selectedTemplate.body || '';
+          });
+        } else {
+          showNotification('No templates found', true);
+        }
+      })
+      .catch(err => {
+        console.error('Error loading templates:', err);
+        showNotification('Failed to load templates', true);
+      });
   });
+
+  function TemplatesModal(templates, onUseTemplate) {
+    const modalOverlay = document.createElement('div');
+    modalOverlay.className = 'modal-overlay';
+    
+    const modalContent = document.createElement('div');
+    modalContent.className = 'template-modal-content';
+    modalContent.innerHTML = `
+      <div class="template-modal-header">
+        <h3>Saved Templates</h3>
+        <button class="template-close-modal">&times;</button>
+      </div>
+      <div class="template-modal-body">
+        <div class="templates-list"></div>
+      </div>
+    `;
+    
+    modalOverlay.appendChild(modalContent);
+    document.body.appendChild(modalOverlay);
+    
+    const templatesList = modalContent.querySelector('.templates-list');
+    const closeModal = modalContent.querySelector('.template-close-modal');
+    
+    // Add templates to list
+    templates.forEach(template => {
+      const templateItem = document.createElement('div');
+      templateItem.className = 'template-item';
+      templateItem.innerHTML = `
+        <div class="template-info">
+          <div class="template-info-name">${template.name}</div>
+          <div class="template-info-subject">${template.subject}</div>
+        </div>
+        <div class="template-info-actions">
+          <button class="btn-action preview-template">Preview</button>
+          <button class="btn-primary use-template">Use</button>
+        </div>
+      `;
+      
+      templatesList.appendChild(templateItem);
+      
+      // Use template button
+      templateItem.querySelector('.use-template').addEventListener('click', () => {
+        onUseTemplate(template);
+        document.body.removeChild(modalOverlay);
+      });
+      
+      // Preview template button
+      templateItem.querySelector('.preview-template').addEventListener('click', () => {
+        TemplatePreviewModal(template);
+      });
+    });
+    
+    // Close modal
+    closeModal.addEventListener('click', () => {
+      document.body.removeChild(modalOverlay);
+    });
+    
+    // Close when clicking outside modal
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        document.body.removeChild(modalOverlay);
+      }
+    });
+  }
+
+  function TemplatePreviewModal(template) {
+    const modalOverlay = document.createElement('div');
+    modalOverlay.className = 'modal-overlay';
+    
+    const modalContent = document.createElement('div');
+    modalContent.className = 'template-modal-content';
+    modalContent.innerHTML = `
+      <div class="template-modal-header">
+        <h3>Template Preview: ${template.name}</h3>
+        <button class="template-close-modal">&times;</button>
+      </div>
+      <div class="template-modal-body">
+        <div class="email-preview">
+          <div><strong>To:</strong> ${template.to || ''}</div>
+          ${template.cc ? `<div><strong>CC:</strong> ${template.cc}</div>` : ''}
+          ${template.bcc ? `<div><strong>BCC:</strong> ${template.bcc}</div>` : ''}
+          <div><strong>Subject:</strong> ${template.subject || ''}</div>
+          <div class="preview-body">${template.body || ''}</div>
+        </div>
+      </div>
+      <div class="template-modal-footer">
+        <button class="btn-primary use-template">Use Template</button>
+      </div>
+    `;
+    
+    modalOverlay.appendChild(modalContent);
+    document.body.appendChild(modalOverlay);
+    
+    const closeModal = modalContent.querySelector('.template-close-modal');
+    const useTemplateBtn = modalContent.querySelector('.use-template');
+    
+    // Close modal
+    closeModal.addEventListener('click', () => {
+      document.body.removeChild(modalOverlay);
+    });
+    
+    // Use template button
+    useTemplateBtn.addEventListener('click', () => {
+      // Fill form with template data
+      document.querySelector('#to').value = template.to || '';
+      document.querySelector('#cc').value = template.cc || '';
+      document.querySelector('#bcc').value = template.bcc || '';
+      document.querySelector('#subject').value = template.subject || '';
+      document.querySelector('#body').value = template.body || '';
+      document.body.removeChild(modalOverlay);
+    });
+    
+    // Close when clicking outside modal
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        document.body.removeChild(modalOverlay);
+      }
+    });
+  }
 
   // Check if credentials exist
   fetch('http://localhost:5000/api/credentials')

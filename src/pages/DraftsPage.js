@@ -80,6 +80,7 @@ export default function DraftsPage() {
       draftCard.className = 'draft-card';
       draftCard.dataset.id = draft.id;
       
+      // Updated draft card layout with only delete button
       draftCard.innerHTML = `
         <div class="draft-header">
           <div class="draft-title">${draft.subject || 'No Subject'}</div>
@@ -87,8 +88,9 @@ export default function DraftsPage() {
         </div>
         <div class="draft-preview">${draft.body.substring(0, 100)}...</div>
         <div class="draft-actions">
-          <button class="btn-outline edit-draft">Edit</button>
-          <button class="btn-outline delete delete-draft">Delete</button>
+          <button class="btn-outline delete delete-draft">
+            Delete
+          </button>
         </div>
       `;
       
@@ -162,6 +164,43 @@ export default function DraftsPage() {
     }
   }
 
+  // Confirmation modal function
+  function showConfirmation(message, callback) {
+    const confirmModal = document.createElement('div');
+    confirmModal.className = 'template-preview-modal';
+    confirmModal.innerHTML = `
+      <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-header">
+          <h3>Confirm</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>${message}</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-outline" id="cancel-confirm">Cancel</button>
+          <button class="btn-primary" id="confirm-action">Confirm</button>
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(confirmModal);
+    
+    // Add event listeners
+    confirmModal.querySelector('.close-modal').addEventListener('click', () => {
+      confirmModal.remove();
+    });
+    
+    confirmModal.querySelector('#cancel-confirm').addEventListener('click', () => {
+      confirmModal.remove();
+    });
+    
+    confirmModal.querySelector('#confirm-action').addEventListener('click', () => {
+      callback();
+      confirmModal.remove();
+    });
+  }
+
   // --- Event Listeners ---
 
   // Search functionality
@@ -174,7 +213,7 @@ export default function DraftsPage() {
     renderDrafts(filtered);
   });
 
-  // A single, combined listener for preview, edit, and delete actions.
+  // A single, combined listener for preview and delete actions.
   draftsList.addEventListener('click', async (e) => {
     const draftCard = e.target.closest('.draft-card');
     if (!draftCard) return;
@@ -185,38 +224,25 @@ export default function DraftsPage() {
 
     // Action 1: Delete button clicked
     if (e.target.classList.contains('delete-draft')) {
-      try {
-        const response = await fetch(`http://localhost:5000/api/drafts/${draftId}`, {
-          method: 'DELETE'
-        });
-        if (!response.ok) throw new Error('Failed to delete draft');
-        
-        allDrafts = allDrafts.filter(d => d.id !== draftId);
-        renderDrafts(allDrafts);
-        showNotification('Draft deleted successfully');
-      } catch (error) {
-        console.error('Error deleting draft:', error);
-        showNotification('Failed to delete draft', true);
-      }
-      return;
-    }
-
-    // Action 2: Edit button clicked
-    if (e.target.classList.contains('edit-draft')) {
-      // Store draft in localStorage
-      localStorage.setItem('currentDraft', JSON.stringify(draft));
-      
-      const event = new CustomEvent('changePage', {
-        detail: { 
-          page: 'send-email',
-          params: '?edit-draft=true'
+      showConfirmation('Are you sure you want to delete this draft?', async () => {
+        try {
+          const response = await fetch(`http://localhost:5000/api/drafts/${draftId}`, {
+            method: 'DELETE'
+          });
+          if (!response.ok) throw new Error('Failed to delete draft');
+          
+          allDrafts = allDrafts.filter(d => d.id !== draftId);
+          renderDrafts(allDrafts);
+          showNotification('Draft deleted successfully');
+        } catch (error) {
+          console.error('Error deleting draft:', error);
+          showNotification('Failed to delete draft', true);
         }
       });
-      window.dispatchEvent(event);
       return;
     }
     
-    // Action 3: Card clicked for preview
+    // Action 2: Card clicked for preview
     if (!e.target.closest('.draft-actions')) {
       showDraftPreview(draft);
     }

@@ -339,6 +339,13 @@ export default function SendEmailForm(query = '') {
       
       if (response.ok) {
         showNotification('Draft saved successfully!');
+        
+        container.querySelector('#to').value = '';
+        container.querySelector('#cc').value = '';
+        container.querySelector('#bcc').value = '';
+        container.querySelector('#subject').value = '';
+        container.querySelector('#body').value = '';
+        container.querySelector('#attachments-list').innerHTML = '';
       } else {
         showNotification('Failed to save draft', true);
       }

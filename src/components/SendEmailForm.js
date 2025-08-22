@@ -59,6 +59,11 @@ export default function SendEmailForm(query = '') {
             <path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/>
           </svg>
         </button>
+        <button class="btn-icon" id="drafts-btn" title="Drafts">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+        </button>
       </div>
     </div>
     
@@ -153,6 +158,7 @@ export default function SendEmailForm(query = '') {
   const attachmentsList = container.querySelector('#attachments-list');
   const previewBtn = container.querySelector('#preview-btn');
   const templatesBtn = container.querySelector('#templates-btn');
+  const draftsBtn = container.querySelector('#drafts-btn');
 
   // Toggle CC/BCC fields
   ccBccToggle.addEventListener('click', () => {
@@ -354,6 +360,174 @@ export default function SendEmailForm(query = '') {
       showNotification('Failed to save draft', true);
     }
   });
+
+  // Drafts button
+  draftsBtn.addEventListener('click', () => {
+    fetch('http://localhost:5000/api/drafts')
+      .then(res => res.json())
+      .then(drafts => {
+        if (drafts.length > 0) {
+          DraftsModal(drafts, (selectedDraft) => {
+            // Fill form with draft data
+            container.querySelector('#sender-email').value = selectedDraft.sender || '';
+            container.querySelector('#to').value = selectedDraft.to || '';
+            container.querySelector('#cc').value = selectedDraft.cc || '';
+            container.querySelector('#bcc').value = selectedDraft.bcc || '';
+            container.querySelector('#subject').value = selectedDraft.subject || '';
+            container.querySelector('#body').value = selectedDraft.body || '';
+            
+            // Clear attachments and re-add
+            attachmentsList.innerHTML = '';
+            if (selectedDraft.attachments && selectedDraft.attachments.length > 0) {
+              selectedDraft.attachments.forEach(file => {
+                const attachmentItem = document.createElement('div');
+                attachmentItem.className = 'attachment-item';
+                attachmentItem.innerHTML = `
+                  <span>${file.name}</span>
+                  <button type="button" class="btn-icon remove-attachment">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+                    </svg>
+                  </button>
+                `;
+                attachmentsList.appendChild(attachmentItem);
+                
+                // Add remove functionality
+                attachmentItem.querySelector('.remove-attachment').addEventListener('click', () => {
+                  attachmentItem.remove();
+                });
+              });
+            }
+          });
+        } else {
+          showNotification('No drafts found', true);
+        }
+      })
+      .catch(err => {
+        console.error('Error loading drafts:', err);
+        showNotification('Failed to load drafts', true);
+      });
+  });
+
+  function DraftsModal(drafts, onUseDraft) {
+    const modalOverlay = document.createElement('div');
+    modalOverlay.className = 'modal-overlay';
+    
+    const modalContent = document.createElement('div');
+    modalContent.className = 'template-modal-content';
+    modalContent.innerHTML = `
+      <div class="template-modal-header">
+        <h3>Saved Drafts</h3>
+        <button class="template-close-modal">&times;</button>
+      </div>
+      <div class="template-modal-body">
+        <div class="templates-list"></div>
+      </div>
+    `;
+    
+    modalOverlay.appendChild(modalContent);
+    document.body.appendChild(modalOverlay);
+    
+    const templatesList = modalContent.querySelector('.templates-list');
+    const closeModal = modalContent.querySelector('.template-close-modal');
+    
+    // Add drafts to list
+    drafts.forEach(draft => {
+      const draftItem = document.createElement('div');
+      draftItem.className = 'template-item';
+      draftItem.innerHTML = `
+        <div class="template-info">
+          <div class="template-info-name">${draft.subject || 'Untitled Draft'}</div>
+          <div class="template-info-subject">${draft.body ? draft.body.substring(0, 50) + '...' : 'No content'}</div>
+        </div>
+        <div class="template-info-actions">
+          <button class="btn-action preview-template">Preview</button>
+          <button class="btn-primary use-template">Use</button>
+        </div>
+      `;
+      
+      templatesList.appendChild(draftItem);
+      
+      // Use draft button
+      draftItem.querySelector('.use-template').addEventListener('click', () => {
+        onUseDraft(draft);
+        document.body.removeChild(modalOverlay);
+      });
+      
+      // Preview draft button
+      draftItem.querySelector('.preview-template').addEventListener('click', () => {
+        DraftPreviewModal(draft);
+      });
+    });
+    
+    // Close modal
+    closeModal.addEventListener('click', () => {
+      document.body.removeChild(modalOverlay);
+    });
+    
+    // Close when clicking outside modal
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        document.body.removeChild(modalOverlay);
+      }
+    });
+  }
+
+  function DraftPreviewModal(draft) {
+    const modalOverlay = document.createElement('div');
+    modalOverlay.className = 'modal-overlay';
+    
+    const modalContent = document.createElement('div');
+    modalContent.className = 'template-modal-content';
+    modalContent.innerHTML = `
+      <div class="template-modal-header">
+        <h3>Draft Preview: ${draft.subject || 'Untitled Draft'}</h3>
+        <button class="template-close-modal">&times;</button>
+      </div>
+      <div class="template-modal-body">
+        <div class="email-preview">
+          <div><strong>To:</strong> ${draft.to || ''}</div>
+          ${draft.cc ? `<div><strong>CC:</strong> ${draft.cc}</div>` : ''}
+          ${draft.bcc ? `<div><strong>BCC:</strong> ${draft.bcc}</div>` : ''}
+          <div><strong>Subject:</strong> ${draft.subject || ''}</div>
+          <div class="preview-body">${draft.body || ''}</div>
+        </div>
+      </div>
+      <div class="template-modal-footer">
+        <button class="btn-primary use-template">Use Draft</button>
+      </div>
+    `;
+    
+    modalOverlay.appendChild(modalContent);
+    document.body.appendChild(modalOverlay);
+    
+    const closeModal = modalContent.querySelector('.template-close-modal');
+    const useDraftBtn = modalContent.querySelector('.use-template');
+    
+    // Close modal
+    closeModal.addEventListener('click', () => {
+      document.body.removeChild(modalOverlay);
+    });
+    
+    // Use draft button
+    useDraftBtn.addEventListener('click', () => {
+      // Fill form with draft data
+      document.querySelector('#sender-email').value = draft.sender || '';
+      document.querySelector('#to').value = draft.to || '';
+      document.querySelector('#cc').value = draft.cc || '';
+      document.querySelector('#bcc').value = draft.bcc || '';
+      document.querySelector('#subject').value = draft.subject || '';
+      document.querySelector('#body').value = draft.body || '';
+      document.body.removeChild(modalOverlay);
+    });
+    
+    // Close when clicking outside modal
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        document.body.removeChild(modalOverlay);
+      }
+    });
+  }
 
   // Templates button
   templatesBtn.addEventListener('click', () => {

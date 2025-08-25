@@ -12,7 +12,7 @@ export default function HomePage() {
   container.innerHTML = `
     <header class="hero-section">
       <div class="hero-content">
-        <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        <svg class="hero-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
         <h1 class="app-title">MailCraft</h1>
         <p class="tagline">Your professional email solution</p>
       </div>
@@ -73,72 +73,74 @@ export default function HomePage() {
       </div>
     </section>
 
-    <!-- Modals and Overlay -->
-    <div id="modal-overlay" class="modal-overlay" style="display: none;"></div>
-
-    <div id="guide-modal" class="modal" style="display: none;">
-      <div class="modal-header">
-        <h3>MailCraft User Guide</h3>
-        <button class="close-modal" data-modal="guide-modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <h4>Frequently Asked Questions</h4>
-        <div class="faq-item">
-          <h5>How do I schedule an email?</h5>
-          <p>In the 'Compose' screen, after filling out your email details, click the 'Schedule' button instead of 'Send'. You can then pick a date and time for the email to be sent.</p>
+    <!-- Modals -->
+    <div id="guide-modal" class="home-modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>MailCraft User Guide</h3>
+          <button class="close-modal" data-modal="guide-modal">&times;</button>
         </div>
-        <div class="faq-item">
-          <h5>Where are my saved credentials stored?</h5>
-          <p>Your credentials (email and app password) are stored locally on your machine in an encrypted file. We prioritize your security and never see your passwords.</p>
-        </div>
-        <div class="faq-item">
-          <h5>What is an "App Password"?</h5>
-          <p>An App Password is a 16-digit passcode that gives an app permission to access your Google Account. It's much more secure than using your main password and is required for apps like MailCraft.</p>
-        </div>
-        <div class="faq-item">
-          <h5>How do I use a template?</h5>
-          <p>From the 'Compose' screen, click the 'Templates' button. This will open a list of your saved templates. Click 'Use' on any template to populate the compose form with its content.</p>
+        <div class="modal-body">
+          <h4>Frequently Asked Questions</h4>
+          <div class="faq-item">
+            <h5>How do I schedule an email?</h5>
+            <p>In the 'Compose' screen, after filling out your email details, click the 'Schedule' button instead of 'Send'. You can then pick a date and time for the email to be sent.</p>
+          </div>
+          <div class="faq-item">
+            <h5>Where are my saved credentials stored?</h5>
+            <p>Your credentials (email and app password) are stored locally on your machine in an encrypted file. We prioritize your security and never see your passwords.</p>
+          </div>
+          <div class="faq-item">
+            <h5>What is an "App Password"?</h5>
+            <p>An App Password is a 16-digit passcode that gives an app permission to access your Google Account. It's much more secure than using your main password and is required for apps like MailCraft.</p>
+          </div>
+          <div class="faq-item">
+            <h5>How do I use a template?</h5>
+            <p>From the 'Compose' screen, click the 'Templates' button. This will open a list of your saved templates. Click 'Use' on any template to populate the compose form with its content.</p>
+          </div>
         </div>
       </div>
     </div>
 
-    <div id="feedback-modal" class="modal" style="display: none;">
-      <div class="modal-header">
-        <h3>Send us a Message</h3>
-        <button class="close-modal" data-modal="feedback-modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div id="feedback-form-container">
-          <form id="feedback-form" class="feedback-form">
-            <div class="form-group">
-              <label for="feedback-name">Your Name</label>
-              <input type="text" id="feedback-name" placeholder="John Doe" required>
-            </div>
-            <p class="form-hint">Please provide your email credentials so we can send the feedback on your behalf.</p>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="feedback-email">Your Email</label>
-                <input type="email" id="feedback-email" placeholder="you@example.com" required>
-              </div>
-              <div class="form-group">
-                <label for="feedback-password">Your App Password</label>
-                <input type="password" id="feedback-password" required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="feedback-message">Message</label>
-              <textarea id="feedback-message" rows="5" placeholder="Your question or feedback..." required></textarea>
-            </div>
-            <button type="submit" class="btn-submit-feedback">
-              <span class="btn-text">Send Message</span>
-              <span class="btn-loader" style="display: none;"></span>
-            </button>
-            <div id="feedback-error-message" class="feedback-error" style="display: none;"></div>
-          </form>
+    <div id="feedback-modal" class="home-modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Send us a Message</h3>
+          <button class="close-modal" data-modal="feedback-modal">&times;</button>
         </div>
-        <div id="feedback-success-message" class="feedback-success" style="display: none;">
-          <h4>Thank you!</h4>
-          <p>Your feedback has been sent successfully. We appreciate you helping us improve MailCraft.</p>
+        <div class="modal-body">
+          <div id="feedback-form-container">
+            <form id="feedback-form" class="feedback-form">
+              <div class="form-group">
+                <label for="feedback-name">Your Name</label>
+                <input type="text" id="feedback-name" placeholder="John Doe" required>
+              </div>
+              <p class="form-hint">Please provide your email credentials so we can send the feedback on your behalf.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="feedback-email">Your Email</label>
+                  <input type="email" id="feedback-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="feedback-password">Your App Password</label>
+                  <input type="password" id="feedback-password" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="feedback-message">Message</label>
+                <textarea id="feedback-message" rows="5" placeholder="Your question or feedback..." required></textarea>
+              </div>
+              <button type="submit" class="btn-submit-feedback">
+                <span class="btn-text">Send Message</span>
+                <span class="btn-loader" style="display: none;"></span>
+              </button>
+              <div id="feedback-error-message" class="feedback-error" style="display: none;"></div>
+            </form>
+          </div>
+          <div id="feedback-success-message" class="feedback-success" style="display: none;">
+            <h4>Thank you!</h4>
+            <p>Your feedback has been sent successfully. We appreciate you helping us improve MailCraft.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -151,29 +153,29 @@ export default function HomePage() {
   function setupHomePageModals() {
     const guideBtn = document.getElementById('guide-btn');
     const feedbackBtn = document.getElementById('feedback-btn');
-    const overlay = document.getElementById('modal-overlay');
-    const allModals = document.querySelectorAll('.modal');
+    const allModals = document.querySelectorAll('.home-modal');
     const closeButtons = document.querySelectorAll('.close-modal');
 
     const openModal = (modalId) => {
       const modal = document.getElementById(modalId);
       if (modal) {
-        overlay.style.display = 'block';
-        modal.style.display = 'block';
+        modal.style.display = 'flex';
         setTimeout(() => {
-          overlay.classList.add('visible');
           modal.classList.add('visible');
         }, 10);
       }
     };
 
     const closeModal = () => {
-      overlay.classList.remove('visible');
-      allModals.forEach(modal => modal.classList.remove('visible'));
-      setTimeout(() => {
-        overlay.style.display = 'none';
-        allModals.forEach(modal => modal.style.display = 'none');
-      }, 300); // Match CSS transition duration
+      allModals.forEach(modal => {
+        modal.classList.remove('visible');
+        // Use a transitionend event listener to set display to none after the animation
+        modal.addEventListener('transitionend', () => {
+            if (!modal.classList.contains('visible')) {
+                modal.style.display = 'none';
+            }
+        }, { once: true });
+      });
     };
 
     guideBtn.addEventListener('click', () => openModal('guide-modal'));
@@ -202,7 +204,15 @@ export default function HomePage() {
     });
 
     closeButtons.forEach(btn => btn.addEventListener('click', closeModal));
-    overlay.addEventListener('click', closeModal);
+    
+    // Close modal if the backdrop is clicked
+    allModals.forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    });
 
     const feedbackForm = document.getElementById('feedback-form');
     feedbackForm.addEventListener('submit', async (e) => {

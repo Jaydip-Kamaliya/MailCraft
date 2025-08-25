@@ -246,5 +246,53 @@ def save_template():
     except Exception as e:
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
+@app.route('/api/send-feedback', methods=['POST'])
+def send_feedback():
+    """
+    Handles feedback submission from the home page.
+    Sends an email to a predefined address using the user's credentials.
+    """
+    data = request.json
+    user_name = data.get('name')
+    sender_email = data.get('email')
+    sender_password = data.get('password')
+    message = data.get('message')
+
+    # --- Basic validation ---
+    if not all([user_name, sender_email, sender_password, message]):
+        return jsonify({'status': 'error', 'message': 'All fields are required.'}), 400
+
+    # --- Hardcoded recipient for security ---
+    feedback_recipient = "jaydipkamaliya36@gmail.com"
+    feedback_subject = f"MailCraft Feedback by {user_name}"
+    
+    # --- Construct a more informative email body ---
+    feedback_body = f"""
+    New feedback received from a MailCraft user.
+
+    From Name: {user_name}
+    From Email: {sender_email}
+    -----------------------------------
+
+    Message:
+    {message}
+    """
+
+    # --- Use the existing mailer function to send the email ---
+    success, error = send_email(
+        sender=sender_email,
+        password=sender_password,
+        recipient=feedback_recipient,
+        subject=feedback_subject,
+        body=feedback_body
+    )
+
+    if success:
+        return jsonify({'status': 'sent'})
+    else:
+        # Provide a user-friendly error message
+        error_message = f"Failed to send feedback. Please double-check your credentials. (Error: {error})"
+        return jsonify({'status': 'error', 'message': error_message}), 500
+
 if __name__ == '__main__':
     app.run(port=5000)

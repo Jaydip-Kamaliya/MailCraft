@@ -2134,11 +2134,24 @@ input:checked + .slider:before {
 /* --- Redesigned "Send Message" Button --- */
 .btn-submit-feedback {
   /* Inherits from .btn-primary */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   position: relative;
   min-height: 48px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
-.btn-submit-feedback .btn-text { transition: opacity 0.2s ease; }
+.btn-submit-feedback:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08); background: #0069d9; border-color: #0069d9;}
+.btn-submit-feedback:active { transform: scale(0.97);}
+.btn-submit-feedback .btn-text { color: #fff; transition: opacity 0.2s ease;}
 .btn-submit-feedback .btn-loader {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -2149,7 +2162,8 @@ input:checked + .slider:before {
   transition: opacity 0.2s ease;
 }
 .btn-submit-feedback:disabled {
-    background: #0069d9; /* Maintain color when disabled */
+    background: #6c757d;
+    color: #fff;
     transform: none;
     box-shadow: none;
 }

@@ -2035,9 +2035,8 @@ input:checked + .slider:before {
 
 .home-modal .modal-content {
   background: white;
-  border-radius: 12px;
+  border-radius: 16px;
   width: 90%;
-  max-width: 600px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
@@ -2045,94 +2044,130 @@ input:checked + .slider:before {
   transform: scale(0.95);
   opacity: 0;
   transition: transform 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
 }
+
+#guide-modal .modal-content { max-width: 650px; }
+#feedback-modal .modal-content { max-width: 550px; }
 
 .home-modal.visible .modal-content {
   transform: scale(1);
   opacity: 1;
 }
 
-/* Guide Modal Specifics */
-.faq-item {
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-color);
-}
-.faq-item:last-child {
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-.faq-item h5 {
-  font-size: 16px;
-  font-weight: 600;
-  color: #1a1a2e;
-  margin: 0 0 8px;
-}
-.faq-item p {
-  color: #6b7280;
-  line-height: 1.6;
-  margin: 0;
+/* --- Guide Modal: Search Bar Fix --- */
+.guide-search-container {
+  position: relative;
+  padding: 0 25px 20px;
 }
 
-/* Feedback Modal Specifics */
-.home-modal .feedback-form {
-  padding: 0;
-  box-shadow: none;
-  border: none;
+.guide-search-input {
+  width: 100%;
+  padding: 12px 15px 12px 45px; /* Increased left padding for icon */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box; /* This is the key fix for width issues */
 }
 
-.form-hint {
-  font-size: 13px;
-  color: #6b7280;
-  background: #f8fafc;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 20px;
+.guide-search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
-.home-modal .btn-submit-feedback {
+.guide-search-icon {
+  position: absolute;
+  left: 40px; /* Adjusted position */
+  top: 1px;   /* Adjusted position */
+  bottom: 1px;/* Adjusted position */
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 18px;
+  height: 18px;
+  fill: #9ca3af;
+  margin: auto 0; /* Vertical centering */
+}
+
+
+/* --- Guide Modal: Accordion FAQ --- */
+.faq-container { padding: 0 25px; }
+.faq-item { border-bottom: 1px solid var(--border-color); }
+.faq-item:last-child { border-bottom: none; }
+.faq-question {
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.faq-question h5 { margin: 0; font-size: 16px; font-weight: 500; color: #1a1a2e; }
+.faq-toggle { width: 24px; height: 24px; transition: transform 0.3s ease; fill: #6b7280; flex-shrink: 0; margin-left: 15px; }
+.faq-item.active .faq-toggle { transform: rotate(180deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding-bottom 0.3s ease-out; }
+.faq-answer p { margin: 0; color: #6b7280; line-height: 1.6; }
+.faq-item.active .faq-answer { padding-bottom: 18px; max-height: 200px; }
+.faq-item.hidden { display: none; }
+
+/* --- Guide Modal: Footer --- */
+.guide-modal-footer {
+  padding: 15px 25px;
+  background: #f8fafc;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+}
+.guide-modal-footer p { margin: 0; color: #6b7280; font-size: 14px; }
+
+
+/* --- Feedback Modal Fixes --- */
+#feedback-modal .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+#feedback-modal .form-group input,
+#feedback-modal .form-group textarea {
+    box-sizing: border-box; /* This is the key fix for width issues */
+}
+
+.home-modal .feedback-form { padding: 0; box-shadow: none; border: none; }
+.form-hint { font-size: 13px; color: #6b7280; background: #f8fafc; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+
+/* --- Redesigned "Send Message" Button --- */
+.btn-submit-feedback {
+  /* Inherits from .btn-primary */
+  width: 100%;
+  position: relative;
   min-height: 48px;
 }
+.btn-submit-feedback .btn-text { transition: opacity 0.2s ease; }
+.btn-submit-feedback .btn-loader {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.btn-submit-feedback:disabled {
+    background: #0069d9; /* Maintain color when disabled */
+    transform: none;
+    box-shadow: none;
+}
+.btn-submit-feedback:disabled .btn-text { opacity: 0; }
+.btn-submit-feedback:disabled .btn-loader { opacity: 1; }
+.spinner { animation: spin 1s linear infinite; color: white; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-.btn-loader {
-  width: 20px;
-  height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  border-left-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
+/* --- Success & Error Messages --- */
+.feedback-success { text-align: center; }
+.success-icon { width: 56px; height: 56px; margin: 0 auto 15px; background: #e6fffa; color: #38a169; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.feedback-success h4 { font-size: 20px; color: #2d3748; margin: 0 0 10px; }
+.feedback-success p { color: #718096; margin: 0; line-height: 1.5; }
+.feedback-error { text-align: center; padding: 12px; background: #fff5f5; color: #c53030; border: 1px solid #fc8181; border-radius: 8px; margin-top: 15px; font-size: 14px; }
 
-.feedback-error {
-  text-align: center;
-  padding: 12px;
-  background: #fff5f5;
-  color: #c53030;
-  border: 1px solid #fc8181;
-  border-radius: 8px;
-  margin-top: 15px;
-  font-size: 14px;
-}
-
-.feedback-success {
-  text-align: center;
-}
-.feedback-success h4 {
-  font-size: 20px;
-  color: #2f855a;
-  margin: 0 0 10px;
-}
-.feedback-success p {
-  color: #6b7280;
-  margin: 0;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
+/* --- Responsive adjustments --- */
+@media (max-width: 500px) {
+  #feedback-modal .form-row { grid-template-columns: 1fr; }
 }
 
 /* --- Responsive Adjustments --- */

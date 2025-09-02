@@ -2080,15 +2080,14 @@ input:checked + .slider:before {
 .guide-search-icon {
   position: absolute;
   left: 40px; /* Adjusted position */
-  top: 1px;   /* Adjusted position */
-  bottom: 1px;/* Adjusted position */
+  top: 13px;   /* Adjusted position */
+  bottom: 13px;/* Adjusted position */
   display: flex;
   align-items: center;
   justify-content: center;
   width: 18px;
   height: 18px;
   fill: #9ca3af;
-  margin: auto 0; /* Vertical centering */
 }
 
 

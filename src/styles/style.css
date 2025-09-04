@@ -2207,3 +2207,228 @@ input:checked + .slider:before {
     text-align: center;
   }
 }
+
+/* === NEW SETTINGS PAGE STYLES === */
+
+.new-settings-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- Hero Section --- */
+.settings-hero-section {
+  text-align: center;
+  padding: 50px 20px;
+  background: #ffffff;
+  border-radius: 24px;
+  margin-bottom: 40px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+}
+
+.settings-hero-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.settings-hero-icon {
+  width: 60px;
+  height: 60px;
+  color: var(--primary-color);
+  margin: 0 auto 20px;
+  background-color: #e6f0ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-hero-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--primary-color);
+  fill: var(--primary-color);
+}
+
+
+.settings-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 10px;
+}
+
+.settings-tagline {
+  font-size: 18px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* --- Main Content --- */
+.settings-main-content {
+  position: relative;
+}
+
+#settings-notification-area {
+    position: fixed;
+    top: 20px;
+    left: 58%; /* Adjusted for main content area */
+    transform: translateX(-50%);
+    z-index: 1001;
+    width: auto;
+}
+
+
+/* --- Credential Card --- */
+.credential-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 35px 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+}
+
+.credential-card-header {
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.credential-card .card-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 8px;
+}
+
+.credential-card .card-subtitle {
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* --- Settings Form --- */
+.credential-form .settings-form-group {
+  margin-bottom: 25px;
+}
+
+.credential-form .settings-form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #1a1a2e;
+  font-size: 15px;
+}
+
+.credential-form .settings-form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.credential-form .settings-form-group input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
+.password-toggle-btn:hover {
+  background-color: #f0f7ff;
+  color: var(--primary-color);
+}
+.password-toggle-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.form-actions-settings {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+
+.btn-save-settings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 48px;
+  padding: 12px 30px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-save-settings:hover {
+  background: #0069d9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 123, 255, 0.2);
+}
+
+.btn-save-settings:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-save-settings:disabled {
+  background: #a0c3ff;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-save-settings .btn-text {
+  transition: opacity 0.2s ease;
+}
+
+.btn-save-settings .btn-loader {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ensure global notification animation is present */
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+#settings-notification-area .global-notification {
+  transform: translateY(0);
+}

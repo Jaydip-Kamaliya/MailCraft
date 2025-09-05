@@ -7,6 +7,7 @@ export default function DraftsPage() {
   
   const container = document.createElement('div');
   container.className = 'drafts-container fade-in';
+  container.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
   let allDrafts = [];
   
@@ -112,6 +113,7 @@ export default function DraftsPage() {
   function showDraftPreview(draft) {
     const modal = document.createElement('div');
     modal.className = 'draft-preview-modal';
+    modal.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     modal.innerHTML = `
       <div class="modal-content">
         <div class="modal-header">

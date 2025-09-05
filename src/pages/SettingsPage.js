@@ -7,6 +7,7 @@ export default function SettingsPage() {
 
   const container = document.createElement('div');
   container.className = 'new-settings-container fade-in';
+  container.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
   
   container.innerHTML = `
     <header class="settings-hero-section">

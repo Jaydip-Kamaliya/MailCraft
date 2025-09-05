@@ -25,6 +25,7 @@ export default function PreviewModal(emailData, onSend, onSchedule) {
     max-height: 90vh;
     overflow-y: auto;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   `;
 
   modalContent.innerHTML = `

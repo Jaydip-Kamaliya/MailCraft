@@ -7,6 +7,7 @@ export default function TemplatesPage() {
   
   const container = document.createElement('div');
   container.className = 'templates-container fade-in';
+  container.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
   
   container.innerHTML = `
     <div class="templates-header">
@@ -155,6 +156,7 @@ export default function TemplatesPage() {
 
     const previewModal = document.createElement('div');
     previewModal.className = 'template-preview-modal';
+    previewModal.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     previewModal.innerHTML = `
       <div class="modal-content">
         <div class="modal-header">

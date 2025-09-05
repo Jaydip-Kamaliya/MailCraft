@@ -10,6 +10,7 @@ export default function SendEmailForm(query = '') {
   
   const container = document.createElement('div');
   container.className = 'send-email-form';
+  container.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
   const isNewDraft = urlParams.has('new-draft');
   const isEditDraft = urlParams.has('edit-draft');
@@ -188,6 +189,7 @@ export default function SendEmailForm(query = '') {
         for (let file of fileInput.files) {
           const attachmentItem = document.createElement('div');
           attachmentItem.className = 'attachment-item';
+          attachmentItem.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
           attachmentItem.innerHTML = `
             <span>${file.name}</span>
             <button type="button" class="btn-icon remove-attachment">
@@ -377,11 +379,13 @@ export default function SendEmailForm(query = '') {
             container.querySelector('#body').value = selectedDraft.body || '';
             
             // Clear attachments and re-add
+            attachmentsList.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
             attachmentsList.innerHTML = '';
             if (selectedDraft.attachments && selectedDraft.attachments.length > 0) {
               selectedDraft.attachments.forEach(file => {
                 const attachmentItem = document.createElement('div');
                 attachmentItem.className = 'attachment-item';
+                attachmentItem.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
                 attachmentItem.innerHTML = `
                   <span>${file.name}</span>
                   <button type="button" class="btn-icon remove-attachment">
@@ -412,9 +416,11 @@ export default function SendEmailForm(query = '') {
   function DraftsModal(drafts, onUseDraft) {
     const modalOverlay = document.createElement('div');
     modalOverlay.className = 'modal-overlay';
+    modalOverlay.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     
     const modalContent = document.createElement('div');
     modalContent.className = 'template-modal-content';
+    modalContent.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     modalContent.innerHTML = `
       <div class="template-modal-header">
         <h3>Saved Drafts</h3>
@@ -435,6 +441,7 @@ export default function SendEmailForm(query = '') {
     drafts.forEach(draft => {
       const draftItem = document.createElement('div');
       draftItem.className = 'template-item';
+      draftItem.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
       draftItem.innerHTML = `
         <div class="template-info">
           <div class="template-info-name">${draft.subject || 'Untitled Draft'}</div>
@@ -476,9 +483,11 @@ export default function SendEmailForm(query = '') {
   function DraftPreviewModal(draft) {
     const modalOverlay = document.createElement('div');
     modalOverlay.className = 'modal-overlay';
+    modalOverlay.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     
     const modalContent = document.createElement('div');
     modalContent.className = 'template-modal-content';
+    modalContent.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     modalContent.innerHTML = `
       <div class="template-modal-header">
         <h3>Draft Preview: ${draft.subject || 'Untitled Draft'}</h3>
@@ -556,9 +565,11 @@ export default function SendEmailForm(query = '') {
   function TemplatesModal(templates, onUseTemplate) {
     const modalOverlay = document.createElement('div');
     modalOverlay.className = 'modal-overlay';
+    modalOverlay.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     
     const modalContent = document.createElement('div');
     modalContent.className = 'template-modal-content';
+    modalContent.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     modalContent.innerHTML = `
       <div class="template-modal-header">
         <h3>Saved Templates</h3>
@@ -579,6 +590,7 @@ export default function SendEmailForm(query = '') {
     templates.forEach(template => {
       const templateItem = document.createElement('div');
       templateItem.className = 'template-item';
+      templateItem.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
       templateItem.innerHTML = `
         <div class="template-info">
           <div class="template-info-name">${template.name}</div>
@@ -620,9 +632,11 @@ export default function SendEmailForm(query = '') {
   function TemplatePreviewModal(template) {
     const modalOverlay = document.createElement('div');
     modalOverlay.className = 'modal-overlay';
+    modalOverlay.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     
     const modalContent = document.createElement('div');
     modalContent.className = 'template-modal-content';
+    modalContent.style.fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
     modalContent.innerHTML = `
       <div class="template-modal-header">
         <h3>Template Preview: ${template.name}</h3>

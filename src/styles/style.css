@@ -2107,7 +2107,7 @@ input:checked + .slider:before {
 .faq-item.active .faq-toggle { transform: rotate(180deg); }
 .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding-bottom 0.3s ease-out; }
 .faq-answer p { margin: 0; color: #6b7280; line-height: 1.6; }
-.faq-item.active .faq-answer { padding-bottom: 18px; max-height: 200px; }
+.faq-item.active .faq-answer { padding-bottom: 18px; max-height: 500px; transition: max-height 0.3s ease-out}
 .faq-item.hidden { display: none; }
 
 /* --- Guide Modal: Footer --- */

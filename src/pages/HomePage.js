@@ -35,10 +35,66 @@ export default function HomePage() {
             <svg class="guide-search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
           </div>
           <div class="faq-container">
-            <div class="faq-item"><div class="faq-question"><h5>How do I schedule an email?</h5><svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div><div class="faq-answer"><p>In the 'Compose' screen, after filling out your email details, click the 'Schedule' button instead of 'Send'. You can then pick a date and time for the email to be sent.</p></div></div>
-            <div class="faq-item"><div class="faq-question"><h5>Where are my saved credentials stored?</h5><svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div><div class="faq-answer"><p>Your credentials (email and app password) are stored locally on your machine in an encrypted file. We prioritize your security and never see your passwords.</p></div></div>
-            <div class="faq-item"><div class="faq-question"><h5>What is an "App Password"?</h5><svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div><div class="faq-answer"><p>An App Password is a 16-digit passcode that gives an app permission to access your Google Account. It's much more secure than using your main password and is required for apps like MailCraft.</p></div></div>
-            <div class="faq-item"><div class="faq-question"><h5>How do I use a template?</h5><svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></div><div class="faq-answer"><p>From the 'Compose' screen, click the 'Templates' button. This will open a list of your saved templates. Click 'Use' on any template to populate the compose form with its content.</p></div></div>
+            <div class="faq-item">
+              <div class="faq-question">
+                <h5>How do I schedule an email?</h5>
+                <svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>In the 'Compose' screen, after filling out your email details, click on the 'Preview' button. There you'll find a 'Schedule' button. Click on it to pick a specific date and time for the email to be sent.<p>
+                <p>Keep in mind that for a scheduled email to be sent, the app must be running at the scheduled time. This is because the app uses threading to delay the send function and does not rely on cloud services.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h5>Where are my saved credentials stored?</h5>
+                <svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>Your credentials (email and app password) are stored locally on your machine in an encrypted file. We prioritize your security and never see your passwords.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h5>What is an "App Password"?</h5>
+                <svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>An App Password is a 16-digit passcode that gives an app permission to access your Google Account. It's much more secure than using your main password and is required for apps like this one that don't use OAuth.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item">
+              <div class="faq-question">
+                <h5>How to get an "App Password"?</h5>
+                <svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>An App Password is a secure way to let an app, like this one, access your email account without using your primary password. It's a one-time, 16-digit code.</p>
+                <p>To get an App Password for your Google Account:</p>
+                <ol>
+                  <li>Go to your Google Account settings and navigate to the 'Security' section.</li>
+                  <li>Under "Signing in to Google," select '2-Step Verification' and make sure it's turned on. If it's not, you'll need to enable it first.</li>
+                  <li>Once 2-Step Verification is active, you'll see an 'App Passwords' option below it. Click on it.</li>
+                  <li>You may be asked to sign in again.</li>
+                  <li>In the 'App Passwords' screen, select 'Mail' for the app and 'Other (Custom name)' for the device. You can name it whatever you like, e.g., "Mail App."</li>
+                  <li>Click 'Generate.' A 16-digit password will appear on your screen.</li>
+                  <li>Copy this password and paste it into our app's password field. You won't need to remember it, as it's only shown once.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h5>How do I use a template?</h5>
+                <svg class="faq-toggle" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>From the 'Compose' screen, click the 'Templates' button. This will open a list of your saved templates. Click 'Use' on any template to populate the compose form with its content.</p>
+              </div>
+            </div>
           </div>
         </div>
         <div class="guide-modal-footer"><p>Still have questions? Feel free to send us a message!</p></div>

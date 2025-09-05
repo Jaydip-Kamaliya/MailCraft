@@ -50,16 +50,15 @@ export default function Sidebar(callback) {
     </nav>
     
     <div class="sidebar-footer">
-      <div class="user-info">
-        <div class="avatar">J</div>
-        <div class="user-details">
-          <span class="username">Jaydip Kamaliya</span>
-          <span class="user-email">jaydip@example.com</span>
-        </div>
-      </div>
+      <span class="developer-info">Developed by \nJaydip Kamaliya</span>
     </div>
   `;
 
+  // Apply a new font for the app name
+  const logo = sidebar.querySelector('.logo');
+  logo.style.fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+  logo.style.letterSpacing = '1px';
+  
   // Add event listeners
   document.getElementById('homeBtn').addEventListener('click', () => {
       callback('home')

@@ -1,1 +1,13 @@
-[{"id": "392fa314-2e72-4844-b8fa-1fcfee84df51", "name": "For Job", "to": "", "cc": "", "bcc": "", "subject": "Trail - 1", "body": "Hi !! This is MailCraft !!", "createdAt": "2025-08-04T14:31:34.390225", "updatedAt": "2025-08-04T14:31:34.390238"}]
+[
+  {
+    "id": "392fa314-2e72-4844-b8fa-1fcfee84df51",
+    "name": "For Demo",
+    "to": "",
+    "cc": "",
+    "bcc": "",
+    "subject": "Greetings",
+    "body": "Hi !! This is MailCraft !!",
+    "createdAt": "2025-09-09T12:42:01.529298",
+    "updatedAt": "2025-09-09T12:42:01.529313"
+  }
+]
